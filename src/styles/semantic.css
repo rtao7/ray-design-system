@@ -50,18 +50,26 @@
 
   /* A surface edge is a box-shadow, not a CSS border. A border is part
      of the box, so adding or removing it would change the size and shift
-     content off the card's 12px inline / 16px block padding. A ring does
-     not, across variants and states. The hairline and the lift are layers
-     of one box-shadow. Lists stay the same length. --shadow-flat stands
-     in when a state has no lift, so the property can transition. The
-     ring is 0.5px, follows the radius, and uses translucent --color-border,
-     so it blends on the corner. A theme reassigns this name.
-     --shadow-border is the ring, then two --black-a12 contact layers.
-     Card composes it with a flat or lift layer in Card.module.css. */
+     content off the card's 12px inline / 16px block padding. An outline
+     does not, across variants and states. The hairline and the lift are
+     layers of one box-shadow. Lists stay the same length. --shadow-flat
+     stands in when a state has no lift, so the property can transition.
+     --shadow-sm is 0.5px, follows the radius, and uses translucent
+     --color-border, so it blends on the corner. A theme reassigns these
+     names. --shadow-border composes --shadow-sm, --shadow-md, and
+     --shadow-lg. Card adds a flat or lift layer in Card.module.css. */
+  /* Hairline outline, 0.5px. */
+  --shadow-sm: 0 0 0 0.5px var(--color-border);
+  /* Tight shadow where the card meets the page. A contact shadow is
+     that meeting-point shadow. Negative spread tucks it in so it only
+     shows on the bottom edge. */
+  --shadow-md: 0 2px 2px -1px var(--black-a12);
+  /* Softer bottom shadow. Wider blur, still tucked onto the bottom edge. */
+  --shadow-lg: 0 4px 4px -4px var(--black-a12);
   --shadow-border:
-    0 0 0 0.5px var(--color-border),
-    0 2px 2px -1px var(--black-a12),
-    0 4px 4px -4px var(--black-a12);
+    var(--shadow-sm),
+    var(--shadow-md),
+    var(--shadow-lg);
 }
 
 @media (prefers-reduced-motion: reduce) {
