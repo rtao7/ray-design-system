@@ -230,7 +230,7 @@ export default function App() {
                 </CardHeader>
                 <CardBody>
                   <Text tone="muted">
-                    The ring is the border. There is no lift until the card is
+                    The outline is the edge. There is no lift until the card is
                     a link or a button.
                   </Text>
                 </CardBody>
@@ -272,7 +272,7 @@ export default function App() {
                 </CardHeader>
                 <CardBody>
                   <Text tone="muted">
-                    No fill and no ring. A link or button card fills on hover.
+                    No fill and no outline. A link or button card fills on hover.
                   </Text>
                 </CardBody>
               </Card>
