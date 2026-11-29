@@ -1,44 +1,20 @@
 import type { ElementType, HTMLAttributes, ReactNode } from "react";
 import styles from "./Text.module.css";
 
-export type TextVariant =
-  | "display"
-  | "heading-lg"
-  | "heading-md"
-  | "heading-sm"
-  | "body-lg"
-  | "body"
-  | "body-sm"
-  | "label"
-  | "caption"
-  | "code";
+export type TextVariant = "header" | "body" | "description";
 
 export type TextTone = "default" | "muted";
 
 const defaultElement = {
-  display: "h1",
-  "heading-lg": "h2",
-  "heading-md": "h3",
-  "heading-sm": "h4",
-  "body-lg": "p",
+  header: "h2",
   body: "p",
-  "body-sm": "p",
-  label: "span",
-  caption: "span",
-  code: "code",
+  description: "span",
 } as const satisfies Record<TextVariant, ElementType>;
 
 const variantClass = {
-  display: styles.display,
-  "heading-lg": styles.headingLg,
-  "heading-md": styles.headingMd,
-  "heading-sm": styles.headingSm,
-  "body-lg": styles.bodyLg,
+  header: styles.header,
   body: styles.body,
-  "body-sm": styles.bodySm,
-  label: styles.label,
-  caption: styles.caption,
-  code: styles.code,
+  description: styles.description,
 } as const satisfies Record<TextVariant, string>;
 
 export type TextProps = {

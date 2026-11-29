@@ -2,21 +2,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2xs);
+  gap: var(--space-1);
   margin: 0;
   border: none;
   border-radius: var(--radius-pill);
-  font-family: var(--font-ui);
-  font-size: var(--font-size-label);
-  font-weight: var(--font-weight-label);
-  letter-spacing: var(--font-tracking-label);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-normal);
   line-height: 1;
   cursor: pointer;
-  padding: var(--space-sm) var(--space-lg);
+  padding: var(--space-3) var(--space-5);
 }
 
 .iconOnly {
-  padding: var(--space-2xs);
+  padding: var(--space-1);
 }
 
 .icon {
@@ -62,7 +62,7 @@
 .outline {
   background: transparent;
   color: var(--color-text);
-  border: var(--border-default) solid var(--color-border);
+  border: var(--border-1) solid var(--color-border);
 }
 
 .outline:hover {

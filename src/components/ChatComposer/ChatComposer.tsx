@@ -107,7 +107,7 @@ export function ChatComposer({
 
     motion.current = field.animate([{ height: `${from}px` }, { height: `${to}px` }], {
       duration,
-      easing: readMotion("--ease-decelerate") || "ease",
+      easing: readMotion("--curve-decelerate") || "ease",
     });
   }, [text]);
 

@@ -1,7 +1,6 @@
 /*
   Two layers. Primitives name the raw value. Semantic names describe the role.
-  Components only read the semantic names. Light mode lives on :root.
-  Dark mode, later, reassigns those same semantic names.
+  Light mode lives on :root. Dark mode, later, reassigns those semantic names.
   prefers-reduced-motion collapses the semantic durations.
 */
 

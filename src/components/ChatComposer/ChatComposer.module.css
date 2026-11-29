@@ -1,21 +1,21 @@
 .composer {
   display: flex;
   align-items: flex-end;
-  gap: var(--space-xs);
+  gap: var(--space-2);
   width: 100%;
   margin: 0;
-  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-sm);
-  border: var(--border-default) solid var(--color-border-neutral);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border: var(--border-1) solid var(--color-border-neutral);
   border-radius: var(--radius-surface);
   background: var(--color-bg-raised);
-  font-family: var(--font-ui);
+  font-family: var(--font-sans);
   color: var(--color-text);
   outline: 2px solid transparent;
   outline-offset: 2px;
   transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    border-color var(--duration-fast) var(--ease-standard),
-    outline-color var(--duration-fast) var(--ease-standard);
+    background-color var(--duration-fast) var(--curve-standard),
+    border-color var(--duration-fast) var(--curve-standard),
+    outline-color var(--duration-fast) var(--curve-standard);
 }
 
 .composer:hover:not(:focus-within) {
@@ -38,7 +38,7 @@
   width: 100%;
   min-width: 0;
   margin: 0;
-  padding: var(--space-xs) 0;
+  padding: var(--space-2) 0;
   border: 0;
   box-shadow: none;
   resize: none;
@@ -47,14 +47,14 @@
   color: inherit;
   font: inherit;
   font-size: var(--font-size-body);
-  font-weight: var(--font-weight-body);
-  line-height: var(--font-leading-body);
-  letter-spacing: var(--font-tracking-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
   min-height: calc(
-    var(--font-size-body) * var(--font-leading-body) + var(--space-xs) * 2
+    var(--font-size-body) * var(--leading-normal) + var(--space-2) * 2
   );
   max-height: calc(
-    var(--font-size-body) * var(--font-leading-body) * 8 + var(--space-xs) * 2
+    var(--font-size-body) * var(--leading-normal) * 8 + var(--space-2) * 2
   );
   overflow-x: hidden;
   overflow-y: hidden;
@@ -75,16 +75,16 @@
 
 .send {
   flex: none;
-  margin-bottom: var(--space-2xs);
-  padding: var(--space-xs);
+  margin-bottom: var(--space-1);
+  padding: var(--space-2);
   transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    opacity var(--duration-fast) var(--ease-standard);
+    background-color var(--duration-fast) var(--curve-standard),
+    opacity var(--duration-fast) var(--curve-standard);
 }
 
 .send > span {
-  width: var(--font-size-label);
-  height: var(--font-size-label);
+  width: var(--font-size-body);
+  height: var(--font-size-body);
 }
 
 .send:disabled,
