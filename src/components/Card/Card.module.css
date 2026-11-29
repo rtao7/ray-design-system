@@ -1,35 +1,62 @@
 .card {
-  --card-pad-block: var(--space-card-block);
-  --card-pad-inline: var(--space-card-inline);
+  /* Default padding is 16px block and 12px inline. sm and lg step
+     around that pair. none is zero. The visible edge is the box-shadow
+     below, so a div, a link, and a button share this padding and the
+     content does not shift between them. */
+  --card-pad-block: var(--space-4);
+  --card-pad-inline: var(--space-3);
+
+  /* Card shadow recipes. --shadow-border is the shared hairline.
+     Lists stay the same length. --shadow-flat stands in when a state
+     has no lift, so the property can transition. */
+  --shadow-flat: 0 0 0 0 var(--black-a0);
+  --shadow-ring: 0 0 0 0.5px var(--color-border);
+  --shadow-ring-strong: 0 0 0 0.5px var(--color-border-strong);
+  --shadow-contact: 0 2px 2px -1px var(--black-a12);
+  --shadow-lift-soft: 0 8px 16px -8px var(--black-a12);
+  --shadow-lift: 0 12px 24px -10px var(--black-a16);
+  --shadow-lift-strong: 0 18px 36px -12px var(--black-a16);
+  --shadow-card: var(--shadow-border), var(--shadow-flat);
+  --shadow-card-hover: var(--shadow-border), var(--shadow-lift-soft);
+  --shadow-card-active: var(--shadow-card);
+  --shadow-card-outline:
+    var(--shadow-ring), var(--shadow-flat), var(--shadow-flat), var(--shadow-flat);
+  --shadow-card-outline-hover:
+    var(--shadow-ring-strong), var(--shadow-contact), var(--shadow-flat),
+    var(--shadow-flat);
+  --shadow-card-outline-active:
+    var(--shadow-ring-strong), var(--shadow-flat), var(--shadow-flat),
+    var(--shadow-flat);
+  --shadow-card-elevated: var(--shadow-border), var(--shadow-lift);
+  --shadow-card-elevated-hover: var(--shadow-border), var(--shadow-lift-strong);
+  --shadow-card-elevated-active: var(--shadow-card);
+
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space-3);
   width: 100%;
   min-width: 0;
   margin: 0;
   padding-block: var(--card-pad-block);
   padding-inline: var(--card-pad-inline);
-  /* Clears the user-agent button border. The visible edge is the
-     box-shadow in tokens.css, so a div, a link, and a button share the
-     same padding and the content does not shift between them. */
   border: none;
   border-radius: var(--radius-surface);
   background: transparent;
   box-shadow: none;
   appearance: none;
   color: var(--color-text);
-  font-family: var(--font-ui);
+  font-family: var(--font-sans);
   font-size: var(--font-size-body);
-  font-weight: var(--font-weight-body);
-  line-height: var(--font-leading-body);
-  letter-spacing: var(--font-tracking-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
   text-align: start;
   text-decoration: none;
   /* Equal-length shadow lists interpolate. --duration-fast is 0ms
      when reduced motion is requested, so the state changes with no tween. */
   transition:
-    background-color var(--duration-fast) var(--ease-standard),
-    box-shadow var(--duration-fast) var(--ease-standard);
+    background-color var(--duration-fast) var(--curve-standard),
+    box-shadow var(--duration-fast) var(--curve-standard);
 }
 
 .card:any-link {
@@ -47,23 +74,23 @@
 }
 
 .padNone {
-  --card-pad-block: var(--space-none);
-  --card-pad-inline: var(--space-none);
+  --card-pad-block: var(--space-0);
+  --card-pad-inline: var(--space-0);
 }
 
 .padSm {
-  --card-pad-block: var(--space-card-block-sm);
-  --card-pad-inline: var(--space-card-inline-sm);
+  --card-pad-block: var(--space-3);
+  --card-pad-inline: var(--space-2);
 }
 
 .padMd {
-  --card-pad-block: var(--space-card-block);
-  --card-pad-inline: var(--space-card-inline);
+  --card-pad-block: var(--space-4);
+  --card-pad-inline: var(--space-3);
 }
 
 .padLg {
-  --card-pad-block: var(--space-card-block-lg);
-  --card-pad-inline: var(--space-card-inline-lg);
+  --card-pad-block: var(--space-6);
+  --card-pad-inline: var(--space-4);
 }
 
 .surface {
@@ -135,13 +162,13 @@
 .header {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2xs);
+  gap: var(--space-1);
 }
 
 .body {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs);
+  gap: var(--space-2);
 }
 
 .footer {
@@ -149,7 +176,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-xs);
+  gap: var(--space-2);
   margin-top: auto;
 }
 

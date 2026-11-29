@@ -5,13 +5,13 @@
   position: relative;
   width: 100%;
   margin: 0;
-  padding: var(--space-sm);
-  border: var(--border-default) solid var(--color-border);
+  padding: var(--space-3);
+  border: var(--border-1) solid var(--color-border);
   border-radius: var(--radius-surface);
   background: var(--color-bg-raised);
-  font-family: var(--font-ui);
+  font-family: var(--font-sans);
   color: var(--color-text);
-  transition: background-color var(--duration-fast) var(--ease-standard);
+  transition: background-color var(--duration-fast) var(--curve-standard);
 }
 
 .box[data-phase="sent"] {
@@ -28,9 +28,9 @@
 
 .box[data-phase="sent"].resizing .sentClip {
   position: absolute;
-  top: var(--space-sm);
-  right: var(--space-sm);
-  left: var(--space-sm);
+  top: var(--space-3);
+  right: var(--space-3);
+  left: var(--space-3);
 }
 
 .box:hover:not(:focus-within) {
@@ -45,13 +45,13 @@
 .sentClip {
   min-height: 0;
   overflow: hidden;
-  transition: opacity var(--duration-base) var(--ease-out);
+  transition: opacity var(--duration-base) var(--curve-out);
 }
 
 .compose {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space-3);
 }
 
 .box[data-phase="sent"] .composeClip,
@@ -65,25 +65,25 @@
 
 .recipient {
   margin: 0;
-  font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-caption);
-  line-height: var(--font-leading-caption);
-  letter-spacing: var(--font-tracking-caption);
+  font-size: var(--font-size-description);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
   color: var(--color-text-muted);
 }
 
 .name {
   color: var(--color-text);
-  font-weight: var(--font-weight-label);
+  font-weight: var(--weight-medium);
 }
 
 .editor {
   position: relative;
   min-height: 1.5em;
   font-size: var(--font-size-body);
-  font-weight: var(--font-weight-body);
-  line-height: var(--font-leading-body);
-  letter-spacing: var(--font-tracking-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   cursor: text;
@@ -114,13 +114,13 @@
 }
 
 .action {
-  padding: var(--space-xs);
+  padding: var(--space-2);
   border-radius: var(--radius-control);
 }
 
 .action > span {
-  width: var(--font-size-label);
-  height: var(--font-size-label);
+  width: var(--font-size-body);
+  height: var(--font-size-body);
 }
 
 .action:disabled,
@@ -141,13 +141,13 @@
 
 .spinner {
   transform-origin: center;
-  animation: spin var(--duration-loop) var(--ease-linear) infinite;
+  animation: spin var(--duration-loop) var(--curve-linear) infinite;
 }
 
 .sentRow {
   display: flex;
   align-items: center;
-  gap: var(--space-2xs);
+  gap: var(--space-1);
 }
 
 .success {
@@ -161,7 +161,7 @@
 .box[data-phase="sent"] .success path {
   stroke-dasharray: 40;
   stroke-dashoffset: 40;
-  animation: draw var(--duration-slower) var(--ease-standard) forwards;
+  animation: draw var(--duration-slower) var(--curve-standard) forwards;
 }
 
 .box[data-phase="sent"] .success path {
@@ -170,10 +170,10 @@
 
 .sentMessage {
   margin: 0;
-  font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-caption);
-  line-height: var(--font-leading-caption);
-  letter-spacing: var(--font-tracking-caption);
+  font-size: var(--font-size-description);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-normal);
   color: var(--color-text-muted);
 }
 

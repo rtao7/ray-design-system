@@ -27,28 +27,17 @@ const typeRamp = [
 ] as const
 
 const textStyles: { variant: TextVariant; size: string; sample: string }[] = [
-  { variant: 'display', size: '2.986rem', sample: 'Ray' },
-  { variant: 'heading-lg', size: '2.0736rem', sample: 'Ray' },
-  { variant: 'heading-md', size: '1.44rem', sample: 'Ray' },
-  { variant: 'heading-sm', size: '1rem', sample: 'Ray' },
-  {
-    variant: 'body-lg',
-    size: '1.2rem',
-    sample: 'The quick brown fox jumps over the lazy dog.',
-  },
+  { variant: 'header', size: '1.44rem', sample: 'Ray' },
   {
     variant: 'body',
     size: '0.8333rem',
     sample: 'The quick brown fox jumps over the lazy dog.',
   },
   {
-    variant: 'body-sm',
+    variant: 'description',
     size: '0.6944rem',
-    sample: 'The quick brown fox jumps over the lazy dog.',
+    sample: 'Smaller supporting text for notes and captions.',
   },
-  { variant: 'label', size: '0.8333rem', sample: 'Label' },
-  { variant: 'caption', size: '0.6944rem', sample: 'Caption' },
-  { variant: 'code', size: '0.6944rem', sample: 'ray-ui' },
 ]
 
 function PlusIcon() {
@@ -204,10 +193,10 @@ export default function App() {
             <div className={styles.cardItem}>
               <Card>
                 <CardHeader>
-                  <Text variant="caption" tone="muted">
+                  <Text variant="description">
                     Field note
                   </Text>
-                  <Text variant="heading-sm" as="h3">
+                  <Text variant="header" as="h3">
                     Warm stone, quiet ink
                   </Text>
                 </CardHeader>
@@ -218,7 +207,7 @@ export default function App() {
                   </Text>
                 </CardBody>
                 <CardFooter>
-                  <Text variant="caption" tone="muted">
+                  <Text variant="description">
                     Surface
                   </Text>
                   <Button variant="outline" onClick={() => setNoted(true)}>
@@ -232,10 +221,10 @@ export default function App() {
             <div className={styles.cardItem}>
               <Card variant="outline">
                 <CardHeader>
-                  <Text variant="caption" tone="muted">
+                  <Text variant="description">
                     Outline
                   </Text>
-                  <Text variant="heading-sm" as="h3">
+                  <Text variant="header" as="h3">
                     Hairline only
                   </Text>
                 </CardHeader>
@@ -255,10 +244,10 @@ export default function App() {
                   <StudyArt />
                 </CardMedia>
                 <CardHeader>
-                  <Text variant="caption" tone="muted">
+                  <Text variant="description">
                     Elevated
                   </Text>
-                  <Text variant="heading-sm" as="h3">
+                  <Text variant="header" as="h3">
                     Afternoon study
                   </Text>
                 </CardHeader>
@@ -274,10 +263,10 @@ export default function App() {
             <div className={styles.cardItem}>
               <Card variant="ghost">
                 <CardHeader>
-                  <Text variant="caption" tone="muted">
+                  <Text variant="description">
                     Ghost
                   </Text>
-                  <Text variant="heading-sm" as="h3">
+                  <Text variant="header" as="h3">
                     Quiet row
                   </Text>
                 </CardHeader>
@@ -297,35 +286,35 @@ export default function App() {
           <div className={styles.cardStack}>
             <div className={styles.cardItem}>
               <Card padding="sm">
-                <Text variant="heading-sm" as="h3">
+                <Text variant="header" as="h3">
                   Small
                 </Text>
                 <Text tone="muted">8px inline, 12px block.</Text>
               </Card>
               <span className={styles.token}>
-                --space-card-inline-sm · --space-card-block-sm
+                --space-2 · --space-3
               </span>
             </div>
             <div className={styles.cardItem}>
               <Card padding="md">
-                <Text variant="heading-sm" as="h3">
+                <Text variant="header" as="h3">
                   Default
                 </Text>
                 <Text tone="muted">12px inline, 16px block.</Text>
               </Card>
               <span className={styles.token}>
-                --space-card-inline · --space-card-block
+                --space-3 · --space-4
               </span>
             </div>
             <div className={styles.cardItem}>
               <Card padding="lg">
-                <Text variant="heading-sm" as="h3">
+                <Text variant="header" as="h3">
                   Large
                 </Text>
                 <Text tone="muted">16px inline, 24px block.</Text>
               </Card>
               <span className={styles.token}>
-                --space-card-inline-lg · --space-card-block-lg
+                --space-4 · --space-6
               </span>
             </div>
             <div className={styles.cardItem}>
@@ -334,7 +323,7 @@ export default function App() {
                   <StudyArt />
                 </CardMedia>
               </Card>
-              <span className={styles.token}>none · --space-none</span>
+              <span className={styles.token}>none · --space-0</span>
             </div>
           </div>
         </div>
@@ -345,10 +334,10 @@ export default function App() {
             <div className={styles.cardItem}>
               <Card as="a" href="#cards">
                 <CardHeader>
-                  <Text variant="caption" tone="muted">
+                  <Text variant="description">
                     Link
                   </Text>
-                  <Text variant="heading-sm" as="h3">
+                  <Text variant="header" as="h3">
                     Open the field note
                   </Text>
                 </CardHeader>
@@ -359,7 +348,7 @@ export default function App() {
                   </Text>
                 </CardBody>
                 <CardFooter>
-                  <Text variant="caption" tone="muted">
+                  <Text variant="description">
                     Hover, press, or tab
                   </Text>
                 </CardFooter>
@@ -373,10 +362,10 @@ export default function App() {
                 aria-pressed={pinned}
                 onClick={() => setPinned((current) => !current)}
               >
-                <Text as="span" variant="caption" tone="muted">
+                <Text as="span" variant="description">
                   Button
                 </Text>
-                <Text as="span" variant="heading-sm">
+                <Text as="span" variant="header">
                   {pinned ? 'Pinned to the board' : 'Pin this study'}
                 </Text>
                 <Text as="span" tone="muted">
@@ -390,7 +379,7 @@ export default function App() {
             </div>
             <div className={styles.cardItem}>
               <Card as="button" variant="elevated" disabled>
-                <Text as="span" variant="heading-sm">
+                <Text as="span" variant="header">
                   Archived study
                 </Text>
                 <Text as="span" tone="muted">

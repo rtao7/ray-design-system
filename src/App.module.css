@@ -1,23 +1,23 @@
 .page {
   max-width: 40rem;
   margin: 0 auto;
-  padding: var(--space-3xl) var(--space-xl);
+  padding: var(--space-10) var(--space-6);
   display: flex;
   flex-direction: column;
-  gap: var(--space-2xl);
+  gap: var(--space-8);
 }
 
 .intro {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2xs);
+  gap: var(--space-1);
 }
 
 .kicker {
   margin: 0;
-  font-size: var(--font-size-caption);
-  font-weight: var(--font-weight-label);
-  line-height: var(--font-leading-caption);
+  font-size: var(--font-size-description);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -26,20 +26,10 @@
 h1,
 h2 {
   margin: 0;
-}
-
-h1 {
-  font-size: var(--font-size-heading-lg);
-  font-weight: var(--font-weight-heading-lg);
-  line-height: var(--font-leading-heading-lg);
-  letter-spacing: var(--font-tracking-heading-lg);
-}
-
-h2 {
-  font-size: var(--font-size-heading-sm);
-  font-weight: var(--font-weight-heading-sm);
-  line-height: var(--font-leading-heading-sm);
-  letter-spacing: var(--font-tracking-heading-sm);
+  font-size: var(--font-size-header);
+  font-weight: var(--font-weight-header);
+  line-height: var(--font-leading-header);
+  letter-spacing: var(--font-tracking-header);
 }
 
 .lede {
@@ -50,29 +40,29 @@ h2 {
 .section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-md);
+  gap: var(--space-4);
 }
 
 .row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--space-3);
 }
 
 .example {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-2xs);
+  gap: var(--space-1);
 }
 
 .token {
-  font-family: var(--font-code);
-  font-size: var(--font-size-code);
-  font-weight: var(--font-weight-code);
-  line-height: var(--font-leading-code);
-  letter-spacing: var(--font-tracking-code);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-description);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
   color: var(--color-text-muted);
 }
 
@@ -80,7 +70,7 @@ h2 {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: var(--space-xs);
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -89,15 +79,15 @@ h2 {
 .message {
   max-width: 100%;
   margin: 0;
-  padding: var(--space-xs) var(--space-sm);
-  border: var(--border-default) solid var(--color-border);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-1) solid var(--color-border);
   border-radius: var(--radius-surface);
   background: var(--color-bg-raised);
   color: var(--color-text);
   font-size: var(--font-size-body);
-  font-weight: var(--font-weight-body);
-  line-height: var(--font-leading-body);
-  letter-spacing: var(--font-tracking-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -106,13 +96,13 @@ h2 {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-md);
+  gap: var(--space-4);
 }
 
 .subsection {
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
+  gap: var(--space-3);
   width: 100%;
 }
 
@@ -120,14 +110,14 @@ h2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: start;
-  gap: var(--space-xl);
+  gap: var(--space-6);
   width: 100%;
 }
 
 .cardStack {
   display: flex;
   flex-direction: column;
-  gap: var(--space-xl);
+  gap: var(--space-6);
   width: 100%;
 }
 
@@ -135,7 +125,7 @@ h2 {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-2xs);
+  gap: var(--space-1);
   width: 100%;
   min-width: 0;
 }
@@ -148,7 +138,7 @@ h2 {
 
 .ramp {
   margin: 0;
-  font-family: var(--font-ui);
+  font-family: var(--font-sans);
   font-weight: var(--weight-regular);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-normal);

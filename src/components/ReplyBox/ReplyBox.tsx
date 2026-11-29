@@ -176,7 +176,7 @@ export function ReplyBox({
       [{ height: `${from}px` }, { height: `${to}px` }],
       {
         duration: readMotionMs("--duration-slow"),
-        easing: readMotion("--ease-decelerate"),
+        easing: readMotion("--curve-decelerate"),
         fill: "forwards",
       },
     );

@@ -1,0 +1,75 @@
+/*
+  Theme roles. Light mode lives on :root.
+  A dark theme reassigns these names and leaves primitives.css alone.
+  prefers-reduced-motion collapses the durations.
+*/
+
+:root {
+  --color-bg: var(--stone-50);
+  --color-bg-raised: var(--stone-0);
+  --color-text: var(--stone-900);
+  --color-text-muted: var(--stone-500);
+
+  --color-accent: var(--gray-700);
+  --color-accent-hover: var(--gray-800);
+  --color-accent-active: var(--gray-900);
+  --color-on-accent: var(--stone-0);
+
+  --color-border: var(--black-a12);
+  --color-border-strong: var(--black-a24);
+  --color-border-neutral: var(--neutral-200);
+  --color-border-neutral-hover: var(--neutral-300);
+  --color-focus: var(--color-accent);
+  --color-focus-neutral: var(--neutral-400);
+
+  --color-quiet-hover: var(--stone-100);
+  --color-quiet-active: var(--stone-200);
+  --color-control: var(--stone-400);
+  --color-control-hover: var(--stone-500);
+
+  /* header is the old heading-md. body is the old body.
+     description is the old caption: smaller supporting text. */
+  --font-size-header: var(--text-lg);
+  --font-leading-header: var(--leading-snug);
+  --font-tracking-header: var(--tracking-tight);
+  --font-weight-header: var(--weight-medium);
+
+  --font-size-body: var(--text-xs);
+
+  --font-size-description: var(--text-2xs);
+
+  --radius-control: var(--radius-md);
+  --radius-surface: var(--radius-lg);
+  --radius-pill: var(--radius-full);
+
+  --duration-fast: var(--time-150);
+  --duration-base: var(--time-280);
+  --duration-slow: var(--time-360);
+  --duration-slower: var(--time-500);
+  --duration-loop: var(--time-700);
+
+  /* A surface edge is a box-shadow, not a CSS border. A border is part
+     of the box, so adding or removing it would change the size and shift
+     content off the card's 12px inline / 16px block padding. A ring does
+     not, across variants and states. The hairline and the lift are layers
+     of one box-shadow. Lists stay the same length. --shadow-flat stands
+     in when a state has no lift, so the property can transition. The
+     ring is 0.5px, follows the radius, and uses translucent --color-border,
+     so it blends on the corner. A theme reassigns this name.
+     --shadow-border is the ring, then two --black-a12 contact layers.
+     Card composes it with a flat or lift layer in Card.module.css. */
+  --shadow-border:
+    0 0 0 0.5px var(--color-border),
+    0 2px 2px -1px var(--black-a12),
+    0 4px 4px -4px var(--black-a12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-slower: 0ms;
+    --duration-loop: 0ms;
+  }
+}
