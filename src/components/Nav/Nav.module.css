@@ -18,6 +18,10 @@
 }
 
 .nav.nav {
+  /* Card's default is 16px block and 12px inline. Nav is 16px
+     on every side. Two classes so this wins over .padMd. */
+  --card-pad-block: var(--space-4);
+  --card-pad-inline: var(--space-4);
   box-shadow: var(--nav-shadow);
 }
 
@@ -37,10 +41,13 @@
 
 .title {
   min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .titleAccent,
 .title em {
+  /* Fraunces italic reads small beside the sans header, so the word
+     is a little larger, with a line box that does not grow the row. */
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: var(--weight-regular);
@@ -84,16 +91,37 @@
   outline-offset: 2px;
 }
 
-.chevron {
+.menu {
   display: block;
-  width: 1rem;
-  height: 1rem;
-  transform: rotate(0deg);
-  transition: transform var(--duration-base) var(--curve-decelerate);
+  width: var(--space-4);
+  height: var(--space-4);
+  overflow: visible;
 }
 
-.nav[data-open="true"] .chevron {
-  transform: rotate(180deg);
+.barTop,
+.barMiddle,
+.barBottom {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform var(--duration-base) var(--curve-decelerate),
+    opacity var(--duration-base) var(--curve-decelerate);
+}
+
+.nav[data-open="true"] .barTop {
+  transform: translateY(calc(var(--space-4) * 0.25)) rotate(45deg);
+}
+
+.nav[data-open="true"] .barMiddle {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav[data-open="true"] .barBottom {
+  transform: translateY(calc(var(--space-4) * -0.25)) rotate(-45deg);
 }
 
 .panel {
@@ -108,30 +136,30 @@
 }
 
 .panelInner {
-  /* Padding lives on .panelContent. Padding on this element would
-     stay in the closed height, because a clip does not remove an
-     element's own padding. */
+  /* The list's margin and padding live in here. Padding on this
+     element would stay in the closed height, because a clip does
+     not remove an element's own padding. The inline pair lets a
+     row's hover reach past the title without the clip cutting it. */
   min-height: 0;
+  margin-inline: calc(var(--space-2) * -1);
+  padding-inline: var(--space-2);
   overflow: hidden;
-  padding: 0;
+  padding-block: 0;
   border: 0;
-}
-
-.panelContent {
-  padding-top: var(--space-3);
 }
 
 .list {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  margin: 0;
+  margin: var(--space-3) 0 0;
   padding: var(--space-2) 0 0;
   list-style: none;
   box-shadow: inset 0 0.5px 0 var(--color-border);
 }
 
 .list:empty {
+  margin: 0;
   padding: 0;
   box-shadow: none;
 }
@@ -147,7 +175,8 @@
   align-items: center;
   gap: var(--space-3);
   min-width: 0;
-  margin: 0;
+  margin-block: 0;
+  margin-inline: calc(var(--space-2) * -1);
   padding-block: var(--space-2);
   padding-inline: var(--space-2);
   border: none;
@@ -210,8 +239,8 @@
 
 .shape {
   display: block;
-  width: 1rem;
-  height: 1rem;
+  width: var(--space-4);
+  height: var(--space-4);
   fill: currentColor;
 }
 
@@ -221,4 +250,5 @@
   align-items: flex-start;
   gap: var(--space-1);
   min-width: 0;
+  overflow-wrap: break-word;
 }

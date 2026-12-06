@@ -3,7 +3,8 @@
 
   The list sits in a grid row under the header. Closed, that row is
   0fr and the list is clipped, so the row has no height. The card is
-  the header, with Card's default padding: 12px inline and 16px block.
+  the header, with 16px padding on every side. Card stays 12px inline
+  and 16px block.
   Open, the row is 1fr, the height of the list, and the card grows
   below the header. The header is its own row, so it stays put.
   grid-template-rows transitions with --duration-base and
@@ -13,8 +14,10 @@
 import {
   isValidElement,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
+  type FocusEvent as ReactFocusEvent,
   type HTMLAttributes,
   type KeyboardEvent,
   type MouseEvent,
@@ -46,17 +49,12 @@ export type NavProps = {
   onOpenChange?: (open: boolean) => void;
 } & Omit<HTMLAttributes<HTMLElement>, "title" | "children">;
 
-function ChevronIcon() {
+function MenuIcon() {
   return (
-    <svg className={styles.chevron} viewBox="0 0 16 16" aria-hidden="true">
-      <path
-        d="M4 6.5 8 10.5 12 6.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+    <svg className={styles.menu} viewBox="0 0 16 16" aria-hidden="true">
+      <line className={styles.barTop} x1="3" y1="4" x2="13" y2="4" />
+      <line className={styles.barMiddle} x1="3" y1="8" x2="13" y2="8" />
+      <line className={styles.barBottom} x1="3" y1="12" x2="13" y2="12" />
     </svg>
   );
 }
@@ -77,6 +75,12 @@ function titleText(node: ReactNode): string {
     return titleText(node.props.children);
   }
   return "";
+}
+
+function toggleLabel(title: ReactNode, isOpen: boolean) {
+  const name = titleText(title).replace(/\s+/g, " ").trim();
+  const action = isOpen ? "Collapse" : "Expand";
+  return name ? `${action} ${name}` : action;
 }
 
 function ShapeMark({ shape }: { shape: NavShape }) {
@@ -106,6 +110,25 @@ export function Nav({
   const titleId = `${baseId}-title`;
   const panelId = `${baseId}-panel`;
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const focusInPanel = useRef<HTMLElement | null>(null);
+
+  useLayoutEffect(() => {
+    if (isOpen) return;
+    const panel = panelRef.current;
+    const last = focusInPanel.current;
+    if (!panel || !last || !panel.contains(last)) return;
+    focusInPanel.current = null;
+    const active = document.activeElement;
+    if (active === toggleRef.current) return;
+    if (
+      active == null ||
+      active === document.body ||
+      panel.contains(active)
+    ) {
+      toggleRef.current?.focus();
+    }
+  }, [isOpen]);
 
   function setOpen(next: boolean) {
     if (open === undefined) setUncontrolledOpen(next);
@@ -119,6 +142,11 @@ export function Nav({
     event.stopPropagation();
     setOpen(false);
     toggleRef.current?.focus();
+  }
+
+  function onPanelFocus(event: ReactFocusEvent<HTMLDivElement>) {
+    const target = event.target;
+    if (target instanceof HTMLElement) focusInPanel.current = target;
   }
 
   return (
@@ -141,27 +169,31 @@ export function Nav({
             className={styles.toggle}
             aria-expanded={isOpen}
             aria-controls={panelId}
-            aria-label={
-              isOpen
-                ? `Collapse ${titleText(title)}`
-                : `Expand ${titleText(title)}`
-            }
+            aria-label={toggleLabel(title, isOpen)}
             onClick={() => setOpen(!isOpen)}
           >
-            <ChevronIcon />
+            <MenuIcon />
           </button>
         </div>
-        <div id={panelId} className={styles.panel} inert={isOpen ? undefined : true}>
+        <div
+          ref={panelRef}
+          id={panelId}
+          className={styles.panel}
+          inert={isOpen ? undefined : true}
+          onFocus={onPanelFocus}
+        >
           <div className={styles.panelInner}>
-            <div className={styles.panelContent}>
-              <ul className={styles.list}>
-                {items.map((item, index) => (
-                  <li key={itemKey(item, index)} className={styles.row}>
-                    <NavRow item={item} index={index} open={isOpen} />
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className={styles.list} role="list">
+              {items.map((item, index) => (
+                <li
+                  key={itemKey(item, index)}
+                  className={styles.row}
+                  role="listitem"
+                >
+                  <NavRow item={item} index={index} open={isOpen} />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
