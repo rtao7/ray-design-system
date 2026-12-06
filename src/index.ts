@@ -22,4 +22,4 @@ export type {
   CardVariant,
 } from './components/Card/index.ts'
 export { Nav } from './components/Nav/index.ts'
-export type { NavItem, NavProps } from './components/Nav/index.ts'
+export type { NavItem, NavProps, NavShape } from './components/Nav/index.ts'

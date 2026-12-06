@@ -11,6 +11,7 @@
   0ms, so the card opens and closes in one step.
 */
 import {
+  isValidElement,
   useId,
   useRef,
   useState,
@@ -23,6 +24,10 @@ import { Card } from "../Card/index.ts";
 import { Text } from "../Text/index.ts";
 import styles from "./Nav.module.css";
 
+const shapes = ["circle", "square", "triangle", "diamond"] as const;
+
+export type NavShape = (typeof shapes)[number];
+
 export type NavItem = {
   label: string;
   href?: string;
@@ -30,11 +35,11 @@ export type NavItem = {
     event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
   ) => void;
   description?: string;
-  icon?: ReactNode;
+  shape?: NavShape;
 };
 
 export type NavProps = {
-  title: string;
+  title: ReactNode;
   items: readonly NavItem[];
   defaultOpen?: boolean;
   open?: boolean;
@@ -60,6 +65,31 @@ function itemKey(item: NavItem, index: number) {
   return `${item.href ?? ""}:${item.label}:${index}`;
 }
 
+function shapeAt(index: number): NavShape {
+  return shapes[index % shapes.length] ?? "circle";
+}
+
+function titleText(node: ReactNode): string {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(titleText).join("");
+  if (isValidElement<{ children?: ReactNode }>(node)) {
+    return titleText(node.props.children);
+  }
+  return "";
+}
+
+function ShapeMark({ shape }: { shape: NavShape }) {
+  return (
+    <svg className={styles.shape} viewBox="0 0 16 16" aria-hidden="true">
+      {shape === "circle" ? <circle cx="8" cy="8" r="6.5" /> : null}
+      {shape === "square" ? <rect x="2" y="2" width="12" height="12" /> : null}
+      {shape === "triangle" ? <path d="M8 1.8 14.4 13.8H1.6Z" /> : null}
+      {shape === "diamond" ? <path d="M8 1.4 14.6 8 8 14.6 1.4 8Z" /> : null}
+    </svg>
+  );
+}
+
 export function Nav({
   title,
   items,
@@ -76,7 +106,6 @@ export function Nav({
   const titleId = `${baseId}-title`;
   const panelId = `${baseId}-panel`;
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const reserveIcon = items.some((item) => item.icon != null);
 
   function setOpen(next: boolean) {
     if (open === undefined) setUncontrolledOpen(next);
@@ -112,7 +141,11 @@ export function Nav({
             className={styles.toggle}
             aria-expanded={isOpen}
             aria-controls={panelId}
-            aria-label={isOpen ? `Collapse ${title}` : `Expand ${title}`}
+            aria-label={
+              isOpen
+                ? `Collapse ${titleText(title)}`
+                : `Expand ${titleText(title)}`
+            }
             onClick={() => setOpen(!isOpen)}
           >
             <ChevronIcon />
@@ -124,11 +157,7 @@ export function Nav({
               <ul className={styles.list}>
                 {items.map((item, index) => (
                   <li key={itemKey(item, index)} className={styles.row}>
-                    <NavRow
-                      item={item}
-                      open={isOpen}
-                      reserveIcon={reserveIcon}
-                    />
+                    <NavRow item={item} index={index} open={isOpen} />
                   </li>
                 ))}
               </ul>
@@ -142,24 +171,19 @@ export function Nav({
 
 function NavRow({
   item,
+  index,
   open,
-  reserveIcon,
 }: {
   item: NavItem;
+  index: number;
   open: boolean;
-  reserveIcon: boolean;
 }) {
   const tabIndex = open ? undefined : -1;
   const content = (
     <>
-      {item.icon != null || reserveIcon ? (
-        <span
-          className={styles.itemIcon}
-          aria-hidden={item.icon == null ? true : undefined}
-        >
-          {item.icon}
-        </span>
-      ) : null}
+      <span className={styles.tile}>
+        <ShapeMark shape={item.shape ?? shapeAt(index)} />
+      </span>
       <span className={styles.itemCopy}>
         <Text as="span" variant="body">
           {item.label}

@@ -35,7 +35,7 @@ flowchart TD
 
 CSS custom properties are the source of truth. The browser applies them directly. There is no token compiler, so the same files load in the catalog, through the package exports, or in a host that assembles the layers itself.
 
-[`src/styles/primitives.css`](src/styles/primitives.css) holds the raw values. That is the stone, gray, neutral, and black alpha ramps; the type ramp, leading, tracking, and weight; the space and radius scales; the `1px` border; and the motion durations and curves. Shadow ink (`--black-a0`, `--black-a12`, `--black-a16`, `--black-a24`) lives here too. Themes leave this file alone.
+[`src/styles/primitives.css`](src/styles/primitives.css) holds the raw values. That is the stone, gray, neutral, and black alpha ramps; the type ramp, leading, tracking, and weight; the space and radius scales; the `1px` border; and the motion durations and curves. Shadow ink (`--black-a0`, `--black-a4`, `--black-a6`, `--black-a12`, `--black-a16`, `--black-a24`) lives here too. Themes leave this file alone.
 
 [`src/styles/semantic.css`](src/styles/semantic.css) is the short theme. It names colors, the three text sizes, three radii, the motion durations, and the shadow layers `--shadow-sm`, `--shadow-md`, and `--shadow-lg`, which `--shadow-border` composes. Light mode sets those roles on `:root`. `prefers-reduced-motion: reduce` is in this file and sets the durations to `0ms`. The shadow-border rationale comment stays with `--shadow-border`: a surface edge is a box-shadow, so the card keeps its 12px inline and 16px block padding. A short comment beside each layer says what it draws.
 
@@ -53,8 +53,8 @@ The package exports the stylesheets, so another project can take the whole set o
 
 Primitives hold the raw scales. The theme holds the roles below.
 
-- **Color.** Stone is the warm neutral ramp and gray is the ink ramp. Both use the stops `0`, `50`, and `100` through `900`. Roles include `--color-bg`, `--color-bg-raised`, `--color-text`, `--color-text-muted`, `--color-accent`, `--color-border`, and `--color-control`. Quiet fills are `--color-quiet-hover` (`--stone-100`) and `--color-quiet-active` (`--stone-200`). Hairline borders use `--neutral-200`, `--neutral-300`, and `--neutral-400`, exposed as `--color-border-neutral`, `--color-border-neutral-hover`, and `--color-focus-neutral`. `--color-focus` is `--color-accent`. Shadow ink is `--black-a0`, `--black-a12`, `--black-a16`, and `--black-a24`.
-- **Type.** The primitive ramp is a minor third. `--text-sm` is the `1rem` base. Steps run from `--text-2xs` `0.6944rem` through `--text-4xl` `2.986rem`. Leading is `--leading-tight` `1.1`, `--leading-snug` `1.4`, `--leading-normal` `1.5`, and `--leading-relaxed` `1.75`. Tracking is `--tracking-tighter` `-0.02em`, `--tracking-tight` `-0.01em`, `--tracking-normal` `0em`, and `--tracking-wide` `0.04em`. Weights are `--weight-regular` `400`, `--weight-medium` `500`, `--weight-semibold` `600`, and `--weight-bold` `700`. Families are `--font-sans` (Geist) and `--font-mono` (Geist Mono).
+- **Color.** Stone is the warm neutral ramp and gray is the ink ramp. Both use the stops `0`, `50`, and `100` through `900`. Roles include `--color-bg`, `--color-bg-raised`, `--color-text`, `--color-text-muted`, `--color-accent`, `--color-border`, and `--color-control`. Quiet fills are `--color-quiet-hover` (`--stone-100`) and `--color-quiet-active` (`--stone-200`). Hairline borders use `--neutral-200`, `--neutral-300`, and `--neutral-400`, exposed as `--color-border-neutral`, `--color-border-neutral-hover`, and `--color-focus-neutral`. `--color-focus` is `--color-accent`. Shadow ink is `--black-a0`, `--black-a4` (`oklch(0 0 0 / 0.04)`), `--black-a6` (`oklch(0 0 0 / 0.06)`), `--black-a12`, `--black-a16`, and `--black-a24`.
+- **Type.** The primitive ramp is a minor third. `--text-sm` is the `1rem` base. Steps run from `--text-2xs` `0.6944rem` through `--text-4xl` `2.986rem`. Leading is `--leading-tight` `1.1`, `--leading-snug` `1.4`, `--leading-normal` `1.5`, and `--leading-relaxed` `1.75`. Tracking is `--tracking-tighter` `-0.02em`, `--tracking-tight` `-0.01em`, `--tracking-normal` `0em`, and `--tracking-wide` `0.04em`. Weights are `--weight-regular` `400`, `--weight-medium` `500`, `--weight-semibold` `600`, and `--weight-bold` `700`. Families are `--font-sans` (Geist), `--font-serif` (`"Fraunces", Georgia, serif`), and `--font-mono` (Geist Mono). The catalog loads Fraunces italic at weight 400 from Google Fonts, with `display=swap`, on the same stylesheet link as Geist.
 
   The theme has three styles. Body weight, leading, and tracking stay on the primitives. Description uses regular weight and snug leading.
 
@@ -96,20 +96,26 @@ Shadow roles:
 
 `Nav` is a card that opens downward. It composes `Card`, so it uses the surface fill, `--shadow-card`, `--radius-surface`, and the default card padding: 12px inline and 16px block. Values that belong to the nav, including the open animation, live in [`Nav.module.css`](src/components/Nav/Nav.module.css).
 
-The header is a row. The title uses the `header` text style. On the right is a real `<button>` with a chevron drawn as an inline SVG. The chevron turns 180 degrees while the card opens. The button sets `aria-expanded` and `aria-controls`, and its accessible name is “Expand” or “Collapse” plus the title.
+The header is a row. The title uses the `header` text style. `title` is a string or any node, so one word can be an `<em>` or a span with `.titleAccent`. That accent uses `--font-serif` (Fraunces italic, then Georgia) at `1.1em`, regular weight, line-height 1, and normal letter-spacing, next to the sans title. On the right is a real `<button>` with a chevron drawn as an inline SVG. The chevron turns 180 degrees while the card opens. The button sets `aria-expanded` and `aria-controls`, and its accessible name is “Expand” or “Collapse” plus the title text.
 
-`items` is the list under the header. Each item has a `label`, and can include a `description`, an `icon`, an `href`, and an `onClick`. A row with `href` is a link. Any other row is a button. The label uses the `body` text style. The description uses the `description` text style. A leading icon sits on the first line of the label. When any row has an icon, the other rows keep that column so the labels line up. Hover fills with `--color-quiet-hover`. Press fills with `--color-quiet-active`. Focus uses the same 2px `--color-focus` outline as Button and Card, drawn inside the row so it stays inside the clip. A 0.5px hairline and a small gap separate the header from the rows.
+`items` is the list under the header. Each item has a `label`, and can include a `description`, a `shape`, an `href`, and an `onClick`. `shape` is `circle`, `square`, `triangle`, or `diamond`. When `shape` is omitted, rows cycle through those four in that order. The mark is a filled SVG, centered in a 32px tile (`--space-8`, `--radius-control`, `--color-quiet-hover`). The mark is 16px, half the tile. A row with `href` is a link. Any other row is a button. The label uses the `body` text style. The description uses the `description` text style. Hover fills the row with `--color-quiet-hover` and the tile with `--color-bg-raised`. Press fills the row with `--color-quiet-active`. Focus uses the same 2px `--color-focus` outline as Button and Card, drawn inside the row so it stays inside the clip. A 0.5px hairline and a small gap separate the header from the rows.
+
+The card edge is `--nav-shadow` in [`Nav.module.css`](src/components/Nav/Nav.module.css). It uses the same three layers as the shared shadow border, at about half the ink: `0 0 0 0.5px var(--black-a6)`, `0 2px 2px -1px var(--black-a6)`, and `0 4px 4px -4px var(--black-a4)`. Open and closed share this shadow. `--shadow-sm`, `--shadow-md`, `--shadow-lg`, and `--shadow-border` stay on the theme.
 
 ```tsx
 <Nav
-  title="Field notes"
+  title={
+    <>
+      The <em>Motion</em> Study
+    </>
+  }
   defaultOpen
   items={[
     {
       label: "Warm stone",
       description: "A resting surface.",
       href: "#notes",
-      icon: <StoneIcon />,
+      shape: "circle",
     },
     { label: "Pin this study", onClick: () => pin() },
   ]}

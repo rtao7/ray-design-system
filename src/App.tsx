@@ -11,9 +11,16 @@ import { ChatComposer } from './components/ChatComposer/index.ts'
 import { ReplyBox } from './components/ReplyBox/index.ts'
 import { Switch } from './components/Switch/index.ts'
 import { Nav } from './components/Nav/index.ts'
+import navStyles from './components/Nav/Nav.module.css'
 import { Text } from './components/Text/index.ts'
 import type { TextVariant } from './components/Text/index.ts'
 import styles from './App.module.css'
+
+const motionTitle = (
+  <>
+    The <span className={navStyles.titleAccent}>Motion</span> Study
+  </>
+)
 
 const typeRamp = [
   { step: '4xl', name: '--text-4xl', size: '2.986rem' },
@@ -64,74 +71,6 @@ function CheckIcon() {
         stroke="currentColor"
         strokeWidth="1.5"
         strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-function StoneIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <rect
-        x="2.75"
-        y="2.75"
-        width="10.5"
-        height="10.5"
-        rx="2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-    </svg>
-  )
-}
-
-function InkIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path
-        d="M3.5 13.25c2.4-4.6 2.5-6.8 1.1-9 1.6 2.2 3.1 4.4 3.2 6.6 1.5-2.8 2.1-5.1 1.2-7.1 2.7 2.8 3.1 5.8 1.8 9.5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
-function PinIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path
-        d="M8 14.25s-4.25-3.15-4.25-6.5a4.25 4.25 0 0 1 8.5 0c0 3.35-4.25 6.5-4.25 6.5Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <circle cx="8" cy="7.75" r="1.15" fill="currentColor" />
-    </svg>
-  )
-}
-
-function NoteIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true">
-      <path
-        d="M4.25 2.75h5.1L12.25 5.6v7.65h-8Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9.25 2.75v2.85h3"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
         strokeLinejoin="round"
       />
     </svg>
@@ -474,19 +413,17 @@ export default function App() {
           <p className={styles.kicker}>Closed</p>
           <div className={styles.cardItem}>
             <Nav
-              title="Field notes"
+              title={motionTitle}
               items={[
                 {
                   label: 'Warm stone',
                   description: 'The resting surface between projects.',
                   href: '#nav',
-                  icon: <StoneIcon />,
                 },
                 {
                   label: 'Quiet ink',
                   description: 'Notes set under a study.',
                   href: '#nav',
-                  icon: <InkIcon />,
                 },
                 {
                   label: 'Afternoon study',
@@ -494,7 +431,7 @@ export default function App() {
                 },
               ]}
             />
-            <span className={styles.token}>default closed</span>
+            <span className={styles.token}>circle · square · triangle</span>
           </div>
         </div>
 
@@ -502,28 +439,34 @@ export default function App() {
           <p className={styles.kicker}>Open</p>
           <div className={styles.cardItem}>
             <Nav
-              title="Studio"
+              title={motionTitle}
               defaultOpen
               items={[
                 {
                   label: notePinned ? 'Pinned to the board' : 'Pin this study',
                   description: 'A button row. It stays on the page.',
-                  icon: <PinIcon />,
+                  shape: 'circle',
                   onClick: () => setNotePinned((current) => !current),
                 },
                 {
                   label: 'Field notes',
                   description: 'Open the written studies.',
                   href: '#nav',
-                  icon: <NoteIcon />,
+                  shape: 'square',
                 },
                 {
                   label: 'Quiet ink',
                   href: '#nav',
+                  shape: 'triangle',
+                },
+                {
+                  label: 'Warm stone',
+                  description: 'The fourth row takes the next shape.',
+                  href: '#nav',
                 },
               ]}
             />
-            <span className={styles.token}>defaultOpen</span>
+            <span className={styles.token}>shape · --nav-shadow</span>
           </div>
         </div>
 
@@ -531,7 +474,7 @@ export default function App() {
           <p className={styles.kicker}>Controlled</p>
           <div className={styles.cardItem}>
             <Nav
-              title="Library"
+              title={motionTitle}
               open={libraryOpen}
               onOpenChange={setLibraryOpen}
               items={[
@@ -539,13 +482,12 @@ export default function App() {
                   label: 'Warm stone',
                   description: 'Surfaces and the shadow border.',
                   href: '#nav',
-                  icon: <StoneIcon />,
                 },
                 {
                   label: 'Type styles',
                   description: 'Header, body, and description.',
                   href: '#nav',
-                  icon: <InkIcon />,
+                  shape: 'diamond',
                 },
               ]}
             />

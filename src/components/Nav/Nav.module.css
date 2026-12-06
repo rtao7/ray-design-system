@@ -7,7 +7,18 @@
 */
 
 .nav {
+  /* About half the card shadow. Same three layers, less ink.
+     Open and closed share this shadow. Two classes so it wins
+     over the card surface shadow. */
+  --nav-shadow:
+    0 0 0 0.5px var(--black-a6),
+    0 2px 2px -1px var(--black-a6),
+    0 4px 4px -4px var(--black-a4);
   gap: 0;
+}
+
+.nav.nav {
+  box-shadow: var(--nav-shadow);
 }
 
 .frame {
@@ -26,6 +37,16 @@
 
 .title {
   min-width: 0;
+}
+
+.titleAccent,
+.title em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: var(--weight-regular);
+  font-size: 1.1em;
+  line-height: 1;
+  letter-spacing: var(--tracking-normal);
 }
 
 .toggle {
@@ -123,8 +144,8 @@
 .item {
   display: flex;
   flex: 1;
-  align-items: flex-start;
-  gap: var(--space-2);
+  align-items: center;
+  gap: var(--space-3);
   min-width: 0;
   margin: 0;
   padding-block: var(--space-2);
@@ -169,20 +190,29 @@
   outline-offset: -2px;
 }
 
-.itemIcon {
+.tile {
   display: inline-flex;
   flex: none;
-  width: 1rem;
-  height: 1rem;
-  margin-block-start: calc(
-    (var(--leading-normal) * var(--font-size-body) - 1rem) / 2
-  );
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-control);
+  background-color: var(--color-quiet-hover);
   color: var(--color-text);
+  transition: background-color var(--duration-fast) var(--curve-standard);
 }
 
-.itemIcon > svg {
-  width: 100%;
-  height: 100%;
+.item:hover .tile,
+.item:active .tile {
+  background-color: var(--color-bg-raised);
+}
+
+.shape {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
 }
 
 .itemCopy {
