@@ -12,28 +12,40 @@ const title = (
 const chapters = [
   {
     kicker: "Nº01",
-    label: "Linear",
-    description: "constant speed, the most mechanical starting point",
+    label: "Expo",
+    description: "a sharp, fast start that brakes hard",
+    motion: "expo",
   },
   {
     kicker: "Nº02",
     label: "Ease Out",
     description: "fast then slow, the UI default",
+    motion: "ease-out",
   },
   {
     kicker: "Nº03",
-    label: "Spring",
-    description: "carries velocity, can be interrupted",
+    label: "Ease In-Out",
+    description: "slow at both ends, good for transitions",
+    motion: "ease-in-out",
   },
   {
     kicker: "Nº04",
-    label: "Inertia",
-    description: "flick and glide to a stop",
+    label: "Lerp",
+    description:
+      "close a fraction of the gap each frame, the smooth follow behind cursors and scroll",
+    motion: "lerp",
   },
   {
     kicker: "Nº05",
-    label: "Lerp",
-    description: "Close a fraction of the gap each frame: the smooth follow behind cursors and scroll.",
+    label: "Spring",
+    description: "carries velocity, can be interrupted",
+    motion: "spring",
+  },
+  {
+    kicker: "Nº06",
+    label: "Inertia",
+    description: "flick and glide to a stop",
+    motion: "inertia",
   },
 ] as const;
 
@@ -56,6 +68,7 @@ export function NavPage() {
             kicker: chapter.kicker,
             label: chapter.label,
             description: chapter.description,
+            motion: chapter.motion,
             href: `#chapter-${index + 1}`,
           }))}
         />

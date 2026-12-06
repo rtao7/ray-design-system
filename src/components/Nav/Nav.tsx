@@ -13,6 +13,7 @@
 */
 import {
   isValidElement,
+  useEffect,
   useId,
   useLayoutEffect,
   useRef,
@@ -27,6 +28,9 @@ import {
 import { Card } from "../Card/index.ts";
 import { Text } from "../Text/index.ts";
 import styles from "./Nav.module.css";
+import { attachTileMotion, type NavMotion } from "./tileMotion.ts";
+
+export type { NavMotion };
 
 const shapes = ["circle", "square", "triangle", "diamond"] as const;
 
@@ -42,6 +46,8 @@ export type NavItem = {
   kicker?: string;
   description?: string;
   shape?: NavShape;
+  /* Plays inside the shape tile on hover and keyboard focus. */
+  motion?: NavMotion;
 };
 
 export type NavProps = {
@@ -86,9 +92,23 @@ function toggleLabel(title: ReactNode, isOpen: boolean) {
   return name ? `${action} ${name}` : action;
 }
 
-function ShapeMark({ shape }: { shape: NavShape }) {
+function ShapeMark({
+  shape,
+  motion,
+  shapeRef,
+}: {
+  shape: NavShape;
+  motion?: NavMotion;
+  shapeRef?: (node: SVGSVGElement | null) => void;
+}) {
   return (
-    <svg className={styles.shape} viewBox="0 0 16 16" aria-hidden="true">
+    <svg
+      ref={shapeRef}
+      className={styles.shape}
+      data-motion={motion}
+      viewBox="0 0 16 16"
+      aria-hidden="true"
+    >
       {shape === "circle" ? <circle cx="8" cy="8" r="6.5" /> : null}
       {shape === "square" ? <rect x="2" y="2" width="12" height="12" /> : null}
       {shape === "triangle" ? <path d="M8 1.8 14.4 13.8H1.6Z" /> : null}
@@ -286,10 +306,26 @@ function NavRow({
   open: boolean;
 }) {
   const tabIndex = open ? undefined : -1;
+  const shapeRef = useRef<SVGSVGElement | null>(null);
+  const motion = item.motion;
+
+  useEffect(() => {
+    const shape = shapeRef.current;
+    const row = shape?.parentElement?.parentElement;
+    if (!shape || !(row instanceof HTMLElement) || !open || !motion) return;
+    return attachTileMotion(shape, row, motion);
+  }, [motion, open]);
+
   const content = (
     <>
       <span className={styles.tile}>
-        <ShapeMark shape={item.shape ?? shapeAt(index)} />
+        <ShapeMark
+          shape={item.shape ?? shapeAt(index)}
+          motion={motion}
+          shapeRef={(node) => {
+            shapeRef.current = node;
+          }}
+        />
       </span>
       <span className={styles.itemCopy}>
         {item.kicker ? (

@@ -272,6 +272,8 @@
   justify-content: center;
   width: var(--space-8);
   height: var(--space-8);
+  /* The chapter motion moves the shape. The radius clips it. */
+  overflow: hidden;
   border-radius: var(--radius-control);
   background-color: var(--color-quiet-hover);
   color: var(--color-text);
@@ -336,6 +338,10 @@
   .toggle,
   .toggle:active,
   .nav[data-button-pressed="true"] .toggle {
+    transform: none;
+  }
+
+  .shape {
     transform: none;
   }
 }
