@@ -14,7 +14,19 @@
     0 0 0 0.5px var(--black-a6),
     0 2px 2px -1px var(--black-a6),
     0 4px 4px -4px var(--black-a4);
+  /* Held press. The card shrinks from the top edge. The button
+     shrinks on its own, inside that. Release uses the same
+     transform transition, so the spring starts with the open. */
+  --nav-press-scale: 0.97;
+  --nav-button-press-scale: 0.9;
   gap: 0;
+  transform-origin: center top;
+  transition: transform var(--duration-fast) var(--curve-spring);
+}
+
+.nav:has(.toggle:active),
+.nav[data-pressed="true"] {
+  transform: scale(var(--nav-press-scale));
 }
 
 .nav.nav {
@@ -71,15 +83,20 @@
   color: var(--color-text);
   cursor: pointer;
   appearance: none;
-  transition: background-color var(--duration-fast) var(--curve-standard);
+  transform-origin: center;
+  transition:
+    background-color var(--duration-fast) var(--curve-standard),
+    transform var(--duration-fast) var(--curve-spring);
 }
 
 .toggle:hover {
   background: var(--color-quiet-hover);
 }
 
-.toggle:active {
+.toggle:active,
+.nav[data-pressed="true"] .toggle {
   background: var(--color-quiet-active);
+  transform: scale(var(--nav-button-press-scale));
 }
 
 .toggle:focus {
@@ -251,4 +268,20 @@
   gap: var(--space-1);
   min-width: 0;
   overflow-wrap: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav:has(.toggle:active),
+  .nav[data-pressed="true"] {
+    --nav-press-scale: 1;
+    --nav-button-press-scale: 1;
+    transform: none;
+  }
+
+  .toggle,
+  .toggle:active,
+  .nav[data-pressed="true"] .toggle {
+    transform: none;
+  }
 }

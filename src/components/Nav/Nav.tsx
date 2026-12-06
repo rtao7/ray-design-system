@@ -21,6 +21,7 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
   type MouseEvent,
+  type PointerEvent as ReactPointerEvent,
   type ReactNode,
 } from "react";
 import { Card } from "../Card/index.ts";
@@ -105,6 +106,7 @@ export function Nav({
   ...props
 }: NavProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
+  const [pressed, setPressed] = useState(false);
   const isOpen = open ?? uncontrolledOpen;
   const baseId = useId();
   const titleId = `${baseId}-title`;
@@ -112,6 +114,7 @@ export function Nav({
   const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const focusInPanel = useRef<HTMLElement | null>(null);
+  const releasePress = useRef<(() => void) | null>(null);
 
   useLayoutEffect(() => {
     if (isOpen) return;
@@ -149,12 +152,36 @@ export function Nav({
     if (target instanceof HTMLElement) focusInPanel.current = target;
   }
 
+  function onToggleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.repeat) return;
+    if (event.key === "Enter" || event.key === " ") setPressed(true);
+  }
+
+  function onToggleKeyUp(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.key === "Enter" || event.key === " ") setPressed(false);
+  }
+
+  function onTogglePointerDown(event: ReactPointerEvent<HTMLButtonElement>) {
+    if (event.button !== 0 || releasePress.current) return;
+    setPressed(true);
+    const release = () => {
+      releasePress.current = null;
+      setPressed(false);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+    };
+    releasePress.current = release;
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+  }
+
   return (
     <Card
       {...props}
       as="nav"
       className={[styles.nav, className].filter(Boolean).join(" ")}
       data-open={isOpen ? "true" : "false"}
+      data-pressed={pressed ? "true" : "false"}
       aria-labelledby={titleId}
       onKeyDown={onNavKeyDown}
     >
@@ -171,6 +198,10 @@ export function Nav({
             aria-controls={panelId}
             aria-label={toggleLabel(title, isOpen)}
             onClick={() => setOpen(!isOpen)}
+            onPointerDown={onTogglePointerDown}
+            onKeyDown={onToggleKeyDown}
+            onKeyUp={onToggleKeyUp}
+            onBlur={() => setPressed(false)}
           >
             <MenuIcon />
           </button>
