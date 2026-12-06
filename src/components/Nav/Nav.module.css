@@ -7,13 +7,13 @@
 */
 
 .nav {
-  /* About half the card shadow. Same three layers, less ink.
-     Open and closed share this shadow. Two classes so it wins
-     over the card surface shadow. */
+  /* About half the card shadow while closed. Open uses the full
+     shadow border, same three layers at full ink. */
   --nav-shadow:
     0 0 0 0.5px var(--black-a6),
     0 2px 2px -1px var(--black-a6),
     0 4px 4px -4px var(--black-a4);
+  --nav-shadow-open: var(--shadow-border);
   /* Held press. The card shrinks from the top edge. The button
      shrinks on its own, inside that. Release uses the same
      transform transition, so the spring starts with the open. */
@@ -27,7 +27,8 @@
   interpolate-size: allow-keywords;
   transition:
     transform var(--duration-fast) var(--curve-spring),
-    width var(--duration-base) var(--nav-expand-curve, var(--curve-expo));
+    width var(--duration-base) var(--nav-expand-curve, var(--curve-expo)),
+    box-shadow var(--duration-base) var(--nav-expand-curve, var(--curve-expo));
 }
 
 .nav:active:not(:has(.item:active)),
@@ -49,6 +50,7 @@
 
 .nav.nav[data-open="true"] {
   width: 100%;
+  box-shadow: var(--nav-shadow-open);
 }
 
 .frame {
