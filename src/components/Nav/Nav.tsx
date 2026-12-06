@@ -38,6 +38,8 @@ export type NavItem = {
   onClick?: (
     event: MouseEvent<HTMLAnchorElement | HTMLButtonElement>,
   ) => void;
+  /* Small label beside the title, such as Nº01. */
+  kicker?: string;
   description?: string;
   shape?: NavShape;
 };
@@ -290,9 +292,20 @@ function NavRow({
         <ShapeMark shape={item.shape ?? shapeAt(index)} />
       </span>
       <span className={styles.itemCopy}>
-        <Text as="span" variant="body">
-          {item.label}
-        </Text>
+        {item.kicker ? (
+          <span className={styles.itemTitle}>
+            <Text as="span" variant="description" className={styles.kicker}>
+              {item.kicker}
+            </Text>
+            <Text as="span" variant="body">
+              {item.label}
+            </Text>
+          </span>
+        ) : (
+          <Text as="span" variant="body">
+            {item.label}
+          </Text>
+        )}
         {item.description ? (
           <Text as="span" variant="description">
             {item.description}

@@ -10,11 +10,46 @@ const title = (
 );
 
 const chapters = [
-  "Chapter 1",
-  "Chapter 2",
-  "Chapter 3",
-  "Chapter 4",
-  "Chapter 5",
+  {
+    kicker: "Nº01",
+    label: "Linear",
+    description: "constant speed, the most mechanical starting point",
+  },
+  {
+    kicker: "Nº02",
+    label: "Ease Out",
+    description: "fast then slow, the UI default",
+  },
+  {
+    kicker: "Nº03",
+    label: "Ease In-Out",
+    description: "slow at both ends, good for transitions",
+  },
+  {
+    kicker: "Nº04",
+    label: "Spring",
+    description: "carries velocity, can be interrupted",
+  },
+  {
+    kicker: "Nº05",
+    label: "Bounce",
+    description: "overshoot and personality",
+  },
+  {
+    kicker: "Nº06",
+    label: "Inertia / Decay",
+    description: "flick and glide to a stop (scroll-style)",
+  },
+  {
+    kicker: "Nº07",
+    label: "Follow / Lerp",
+    description: "lagging follow of the cursor",
+  },
+  {
+    kicker: "Nº08",
+    label: "Stagger",
+    description: "offset timing across elements",
+  },
 ] as const;
 
 const curves = [
@@ -32,8 +67,10 @@ export function NavPage() {
       <header className={styles.bar}>
         <Nav
           title={title}
-          items={chapters.map((label, index) => ({
-            label,
+          items={chapters.map((chapter, index) => ({
+            kicker: chapter.kicker,
+            label: chapter.label,
+            description: chapter.description,
             href: `#chapter-${index + 1}`,
           }))}
         />
@@ -72,12 +109,12 @@ export function NavPage() {
         </div>
       </div>
       <main className={styles.content}>
-        {chapters.map((label, index) => (
+        {chapters.map((chapter, index) => (
           <section
-            key={label}
+            key={chapter.label}
             id={`chapter-${index + 1}`}
             className={styles.chapter}
-            aria-label={label}
+            aria-label={chapter.label}
           >
             <div className={styles.wire} data-wire="title" />
             {index % 2 === 0 ? <div className={styles.wire} data-wire="media" /> : null}

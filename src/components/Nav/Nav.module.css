@@ -299,6 +299,27 @@
   overflow-wrap: break-word;
 }
 
+/* The kicker sits on the title line. Description stays the
+   secondary line under that pair, at the same size and gap. */
+.itemTitle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.itemTitle > :last-child {
+  min-width: 0;
+}
+
+.itemCopy .kicker {
+  flex: none;
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wide);
+  font-variant-numeric: tabular-nums;
+}
+
 .itemCopy span {
   font-family: "Google Sans Flex", var(--font-sans);
 }
