@@ -10,6 +10,7 @@ import {
 import { ChatComposer } from './components/ChatComposer/index.ts'
 import { ReplyBox } from './components/ReplyBox/index.ts'
 import { Switch } from './components/Switch/index.ts'
+import { Nav } from './components/Nav/index.ts'
 import { Text } from './components/Text/index.ts'
 import type { TextVariant } from './components/Text/index.ts'
 import styles from './App.module.css'
@@ -69,6 +70,74 @@ function CheckIcon() {
   )
 }
 
+function StoneIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <rect
+        x="2.75"
+        y="2.75"
+        width="10.5"
+        height="10.5"
+        rx="2"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+    </svg>
+  )
+}
+
+function InkIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        d="M3.5 13.25c2.4-4.6 2.5-6.8 1.1-9 1.6 2.2 3.1 4.4 3.2 6.6 1.5-2.8 2.1-5.1 1.2-7.1 2.7 2.8 3.1 5.8 1.8 9.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+function PinIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        d="M8 14.25s-4.25-3.15-4.25-6.5a4.25 4.25 0 0 1 8.5 0c0 3.35-4.25 6.5-4.25 6.5Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <circle cx="8" cy="7.75" r="1.15" fill="currentColor" />
+    </svg>
+  )
+}
+
+function NoteIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path
+        d="M4.25 2.75h5.1L12.25 5.6v7.65h-8Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9.25 2.75v2.85h3"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
 function CloseIcon() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -107,6 +176,8 @@ export default function App() {
   const [saved, setSaved] = useState(false)
   const [noted, setNoted] = useState(false)
   const [pinned, setPinned] = useState(false)
+  const [notePinned, setNotePinned] = useState(false)
+  const [libraryOpen, setLibraryOpen] = useState(false)
   const [messages, setMessages] = useState<{ id: number; text: string }[]>([])
 
   return (
@@ -388,6 +459,99 @@ export default function App() {
               </Card>
               <span className={styles.token}>disabled</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section} id="nav">
+        <h2>Nav</h2>
+        <p className={styles.lede}>
+          A card that opens downward. The header stays, and the rows grow
+          under it.
+        </p>
+
+        <div className={styles.subsection}>
+          <p className={styles.kicker}>Closed</p>
+          <div className={styles.cardItem}>
+            <Nav
+              title="Field notes"
+              items={[
+                {
+                  label: 'Warm stone',
+                  description: 'The resting surface between projects.',
+                  href: '#nav',
+                  icon: <StoneIcon />,
+                },
+                {
+                  label: 'Quiet ink',
+                  description: 'Notes set under a study.',
+                  href: '#nav',
+                  icon: <InkIcon />,
+                },
+                {
+                  label: 'Afternoon study',
+                  href: '#nav',
+                },
+              ]}
+            />
+            <span className={styles.token}>default closed</span>
+          </div>
+        </div>
+
+        <div className={styles.subsection}>
+          <p className={styles.kicker}>Open</p>
+          <div className={styles.cardItem}>
+            <Nav
+              title="Studio"
+              defaultOpen
+              items={[
+                {
+                  label: notePinned ? 'Pinned to the board' : 'Pin this study',
+                  description: 'A button row. It stays on the page.',
+                  icon: <PinIcon />,
+                  onClick: () => setNotePinned((current) => !current),
+                },
+                {
+                  label: 'Field notes',
+                  description: 'Open the written studies.',
+                  href: '#nav',
+                  icon: <NoteIcon />,
+                },
+                {
+                  label: 'Quiet ink',
+                  href: '#nav',
+                },
+              ]}
+            />
+            <span className={styles.token}>defaultOpen</span>
+          </div>
+        </div>
+
+        <div className={styles.subsection}>
+          <p className={styles.kicker}>Controlled</p>
+          <div className={styles.cardItem}>
+            <Nav
+              title="Library"
+              open={libraryOpen}
+              onOpenChange={setLibraryOpen}
+              items={[
+                {
+                  label: 'Warm stone',
+                  description: 'Surfaces and the shadow border.',
+                  href: '#nav',
+                  icon: <StoneIcon />,
+                },
+                {
+                  label: 'Type styles',
+                  description: 'Header, body, and description.',
+                  href: '#nav',
+                  icon: <InkIcon />,
+                },
+              ]}
+            />
+            <span className={styles.token}>
+              {libraryOpen ? 'open' : 'closed'}
+            </span>
           </div>
         </div>
       </section>

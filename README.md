@@ -22,7 +22,7 @@ flowchart TD
   semantic[semantic.css]
   entry[tokens.css]
   dark[Dark theme remaps roles]
-  components[Button Switch ReplyBox ChatComposer Text Card]
+  components[Button Switch ReplyBox ChatComposer Text Card Nav]
   catalog[Catalog in App]
   later[Other projects import the package]
   primitive --> entry
@@ -43,7 +43,7 @@ CSS custom properties are the source of truth. The browser applies them directly
 
 Space steps and motion curves stay primitives, and components read those names directly. Card padding and the `--shadow-card-*` recipes live on `.card` in [`Card.module.css`](src/components/Card/Card.module.css).
 
-A later dark theme is a third file that reassigns the semantic names and leaves `primitives.css` alone. Load it after `tokens.css` (or after `semantic.css`, when the host imports the layers itself). Later declarations win. Button, Switch, ReplyBox, ChatComposer, Text, and Card keep reading the same names.
+A later dark theme is a third file that reassigns the semantic names and leaves `primitives.css` alone. Load it after `tokens.css` (or after `semantic.css`, when the host imports the layers itself). Later declarations win. Button, Switch, ReplyBox, ChatComposer, Text, Card, and Nav keep reading the same names.
 
 The package exports the stylesheets, so another project can take the whole set or the layers:
 
@@ -66,10 +66,10 @@ Primitives hold the raw scales. The theme holds the roles below.
 
 - **Space.** Components read `--space-0` through `--space-10`: `0`, `0.25rem`, `0.5rem`, `0.75rem`, `1rem`, `1.25rem`, `1.5rem`, `2rem`, `2.5rem`. Card padding is local on `.card`. With `1rem` at 16px, the default is `--space-4` block (16px) and `--space-3` inline (12px). `sm` is `--space-3` block (12px) and `--space-2` inline (8px). `lg` is `--space-6` block (24px) and `--space-4` inline (16px). `padding="none"` uses `--space-0`.
 - **Radius.** Primitives are `--radius-none`, `--radius-sm`, `--radius-md`, `--radius-lg`, and `--radius-full`. The theme keeps three roles: `--radius-control` for compact controls, `--radius-surface` for panels such as the reply box and the card, and `--radius-pill` for buttons and switches.
-- **Motion.** Primitive durations are `--time-150`, `--time-280`, `--time-360`, `--time-500`, and `--time-700`. Curves are `--curve-linear`, `--curve-standard`, `--curve-out`, `--curve-in-out`, `--curve-decelerate`, and `--curve-spring`. Semantic durations are `--duration-fast`, `--duration-base`, `--duration-slow`, `--duration-slower`, and `--duration-loop`. Components read the curves directly. `prefers-reduced-motion: reduce` sets the semantic durations to `0ms`. ReplyBox and ChatComposer read those durations for their height animations.
+- **Motion.** Primitive durations are `--time-150`, `--time-280`, `--time-360`, `--time-500`, and `--time-700`. Curves are `--curve-linear`, `--curve-standard`, `--curve-out`, `--curve-in-out`, `--curve-decelerate`, and `--curve-spring`. Semantic durations are `--duration-fast`, `--duration-base`, `--duration-slow`, `--duration-slower`, and `--duration-loop`. Components read the curves directly. `prefers-reduced-motion: reduce` sets the semantic durations to `0ms`. ReplyBox, ChatComposer, and Nav read those durations for their height animations.
 - **Shadow.** `--shadow-border` is the shared hairline. It composes three layers. `--shadow-sm` is the 0.5px hairline outline, `0 0 0 0.5px var(--color-border)`. `--shadow-md` is the tight shadow where the card meets the page, `0 2px 2px -1px var(--black-a12)`. `--shadow-lg` is the softer bottom shadow, `0 4px 4px -4px var(--black-a12)`. Negative spread tucks the bottom layers in so they only show along the bottom edge. A contact shadow is the name for that tight meeting-point shadow. A lift shadow is the looser one that raises the card. Button primary uses `--shadow-border`. Card defines `--shadow-flat`, `--shadow-sm-strong` (the same hairline in `--color-border-strong`), and the lifts `--shadow-lift`, `--shadow-lift-soft`, and `--shadow-lift-strong`, plus `--shadow-card`, `--shadow-card-outline`, and `--shadow-card-elevated` (and their hover and active states) on `.card`. The lift names stay separate from sm, md, and lg. The outline variant reads `--shadow-sm` and `--shadow-md` from the theme. Why the edge is a shadow is in [Card](#card).
 
-[`src/styles/reset.css`](src/styles/reset.css) and [`src/styles/global.css`](src/styles/global.css) are the base element styles. Components live in `src/components`, one folder each for Button, Switch, ReplyBox, ChatComposer, Text, and Card. The catalog is [`src/App.tsx`](src/App.tsx).
+[`src/styles/reset.css`](src/styles/reset.css) and [`src/styles/global.css`](src/styles/global.css) are the base element styles. Components live in `src/components`, one folder each for Button, Switch, ReplyBox, ChatComposer, Text, Card, and Nav. The catalog is [`src/App.tsx`](src/App.tsx).
 
 `Text` renders one text style. `variant` is `header`, `body`, or `description`. The default variant is `body`. `as` sets the element. When `as` is omitted, the element is `h2` for header, `p` for body, and `span` for description. `tone` is `default` (`--color-text`) or `muted` (`--color-text-muted`). Description is already muted. Any other attribute, including `className`, is passed through.
 
@@ -92,6 +92,36 @@ Shadow roles:
 - `--shadow-card-elevated` is `--shadow-border` plus `--shadow-lift`. Hover uses `--shadow-lift-strong`. Active settles to `--shadow-card` and fills with `--color-quiet-hover`.
 - `ghost` sets `box-shadow: none`. Interactive hover fills with `--color-quiet-hover`. Interactive active fills with `--color-quiet-active`.
 
+## Nav
+
+`Nav` is a card that opens downward. It composes `Card`, so it uses the surface fill, `--shadow-card`, `--radius-surface`, and the default card padding: 12px inline and 16px block. Values that belong to the nav, including the open animation, live in [`Nav.module.css`](src/components/Nav/Nav.module.css).
+
+The header is a row. The title uses the `header` text style. On the right is a real `<button>` with a chevron drawn as an inline SVG. The chevron turns 180 degrees while the card opens. The button sets `aria-expanded` and `aria-controls`, and its accessible name is “Expand” or “Collapse” plus the title.
+
+`items` is the list under the header. Each item has a `label`, and can include a `description`, an `icon`, an `href`, and an `onClick`. A row with `href` is a link. Any other row is a button. The label uses the `body` text style. The description uses the `description` text style. A leading icon sits on the first line of the label. When any row has an icon, the other rows keep that column so the labels line up. Hover fills with `--color-quiet-hover`. Press fills with `--color-quiet-active`. Focus uses the same 2px `--color-focus` outline as Button and Card, drawn inside the row so it stays inside the clip. A 0.5px hairline and a small gap separate the header from the rows.
+
+```tsx
+<Nav
+  title="Field notes"
+  defaultOpen
+  items={[
+    {
+      label: "Warm stone",
+      description: "A resting surface.",
+      href: "#notes",
+      icon: <StoneIcon />,
+    },
+    { label: "Pin this study", onClick: () => pin() },
+  ]}
+/>
+```
+
+`defaultOpen` sets the uncontrolled start. `open` and `onOpenChange` control it. Leave `open` unset to let the component keep its own state.
+
+Enter and Space activate the header button, which toggles the card. Escape closes it and moves focus back to that button. The rows are in the tab order only while the card is open.
+
+The list sits in a grid row under the header. Closed, that row is `0fr` and the list is clipped, so the row has no height and the card is only the header. Open, the row is `1fr`, the height of the list, and the card grows below the header. The header is its own row, so it stays where it is. `grid-template-rows` transitions with `--duration-base` and `--curve-decelerate`. The chevron uses the same duration and curve. `prefers-reduced-motion` sets `--duration-base` to `0ms` in the theme, so the card opens and closes in one step.
+
 ## Use ray-ui in another project
 
 The package name is `ray-ui`. Public components are exported from [`src/index.ts`](src/index.ts). The token entry is exported as `ray-ui/tokens.css` and `ray-ui/styles/tokens.css`. The layers are also exported as `ray-ui/primitives.css` and `ray-ui/semantic.css`.
@@ -110,7 +140,7 @@ Load the tokens once, near the root of the app, and import the components you ne
 
 ```tsx
 import "ray-ui/tokens.css";
-import { Button, Card, ChatComposer, ReplyBox, Switch, Text } from "ray-ui";
+import { Button, Card, ChatComposer, Nav, ReplyBox, Switch, Text } from "ray-ui";
 ```
 
 `ray-ui/tokens.css` imports primitives, then semantic roles. `ray-ui/styles/tokens.css` is the same file. To assemble the layers yourself, import them in that order:
