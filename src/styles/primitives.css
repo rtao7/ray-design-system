@@ -30,6 +30,8 @@
   --gray-800: oklch(0.2 0 0);
   --gray-900: oklch(0.16 0 0);
   --black-a0: oklch(0 0 0 / 0);
+  --black-a4: oklch(0 0 0 / 0.04);
+  --black-a6: oklch(0 0 0 / 0.06);
   --black-a12: oklch(0 0 0 / 0.12);
   --black-a16: oklch(0 0 0 / 0.16);
   --black-a24: oklch(0 0 0 / 0.24);
@@ -45,6 +47,8 @@
      0.75rem → --text-2xs, 0.875rem → --text-xs, 1rem → --text-sm, 2rem → --text-2xl.
      Weights are the Geist static weights. */
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  /* The catalog loads the italic 400 face. Set font-style: italic to use it. */
+  --font-serif: "Fraunces", Georgia, serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   --text-2xs: 0.6944rem; /* 1.2^-2 */

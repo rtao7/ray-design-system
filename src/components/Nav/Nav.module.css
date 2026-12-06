@@ -1,0 +1,287 @@
+/*
+  The list is the only row in .panel. Closed, that row is 0fr.
+  Open, it is 1fr, the height of the list. .panelInner clips the
+  list, which is what lets the row shrink to nothing. The header
+  sits above the grid, so it stays still while the card grows.
+  --duration-base is 0ms when reduced motion is on.
+*/
+
+.nav {
+  /* About half the card shadow. Same three layers, less ink.
+     Open and closed share this shadow. Two classes so it wins
+     over the card surface shadow. */
+  --nav-shadow:
+    0 0 0 0.5px var(--black-a6),
+    0 2px 2px -1px var(--black-a6),
+    0 4px 4px -4px var(--black-a4);
+  /* Held press. The card shrinks from the top edge. The button
+     shrinks on its own, inside that. Release uses the same
+     transform transition, so the spring starts with the open. */
+  --nav-press-scale: 0.97;
+  --nav-button-press-scale: 0.9;
+  gap: 0;
+  transform-origin: center top;
+  transition: transform var(--duration-fast) var(--curve-spring);
+}
+
+.nav:has(.toggle:active),
+.nav[data-pressed="true"] {
+  transform: scale(var(--nav-press-scale));
+}
+
+.nav.nav {
+  /* Card's default is 16px block and 12px inline. Nav is 16px
+     on every side. Two classes so this wins over .padMd. */
+  --card-pad-block: var(--space-4);
+  --card-pad-inline: var(--space-4);
+  box-shadow: var(--nav-shadow);
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.title {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.titleAccent,
+.title em {
+  /* Fraunces italic reads small beside the sans header, so the word
+     is a little larger, with a line box that does not grow the row. */
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: var(--weight-regular);
+  font-size: 1.1em;
+  line-height: 1;
+  letter-spacing: var(--tracking-normal);
+}
+
+.toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  appearance: none;
+  transform-origin: center;
+  transition:
+    background-color var(--duration-fast) var(--curve-standard),
+    transform var(--duration-fast) var(--curve-spring);
+}
+
+.toggle:hover {
+  background: var(--color-quiet-hover);
+}
+
+.toggle:active,
+.nav[data-pressed="true"] .toggle {
+  background: var(--color-quiet-active);
+  transform: scale(var(--nav-button-press-scale));
+}
+
+.toggle:focus {
+  outline: none;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.menu {
+  display: block;
+  width: var(--space-4);
+  height: var(--space-4);
+  overflow: visible;
+}
+
+.barTop,
+.barMiddle,
+.barBottom {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform var(--duration-base) var(--curve-decelerate),
+    opacity var(--duration-base) var(--curve-decelerate);
+}
+
+.nav[data-open="true"] .barTop {
+  transform: translateY(calc(var(--space-4) * 0.25)) rotate(45deg);
+}
+
+.nav[data-open="true"] .barMiddle {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.nav[data-open="true"] .barBottom {
+  transform: translateY(calc(var(--space-4) * -0.25)) rotate(-45deg);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  min-height: 0;
+  transition: grid-template-rows var(--duration-base) var(--curve-decelerate);
+}
+
+.nav[data-open="true"] .panel {
+  grid-template-rows: 1fr;
+}
+
+.panelInner {
+  /* The list's margin and padding live in here. Padding on this
+     element would stay in the closed height, because a clip does
+     not remove an element's own padding. The inline pair lets a
+     row's hover reach past the title without the clip cutting it. */
+  min-height: 0;
+  margin-inline: calc(var(--space-2) * -1);
+  padding-inline: var(--space-2);
+  overflow: hidden;
+  padding-block: 0;
+  border: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) 0 0;
+  list-style: none;
+  box-shadow: inset 0 0.5px 0 var(--color-border);
+}
+
+.list:empty {
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.row {
+  display: flex;
+  min-width: 0;
+}
+
+.item {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  margin-block: 0;
+  margin-inline: calc(var(--space-2) * -1);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-2);
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-normal);
+  letter-spacing: var(--tracking-normal);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  appearance: none;
+  transition: background-color var(--duration-fast) var(--curve-standard);
+}
+
+.item:any-link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.item:hover {
+  background: var(--color-quiet-hover);
+}
+
+.item:active {
+  background: var(--color-quiet-active);
+}
+
+.item:focus {
+  outline: none;
+}
+
+/* The list is clipped while the row opens, so the ring is drawn
+   inside the row. */
+.item:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-control);
+  background-color: var(--color-quiet-hover);
+  color: var(--color-text);
+  transition: background-color var(--duration-fast) var(--curve-standard);
+}
+
+.item:hover .tile,
+.item:active .tile {
+  background-color: var(--color-bg-raised);
+}
+
+.shape {
+  display: block;
+  width: var(--space-4);
+  height: var(--space-4);
+  fill: currentColor;
+}
+
+.itemCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav:has(.toggle:active),
+  .nav[data-pressed="true"] {
+    --nav-press-scale: 1;
+    --nav-button-press-scale: 1;
+    transform: none;
+  }
+
+  .toggle,
+  .toggle:active,
+  .nav[data-pressed="true"] .toggle {
+    transform: none;
+  }
+}

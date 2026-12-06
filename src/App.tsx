@@ -10,9 +10,17 @@ import {
 import { ChatComposer } from './components/ChatComposer/index.ts'
 import { ReplyBox } from './components/ReplyBox/index.ts'
 import { Switch } from './components/Switch/index.ts'
+import { Nav } from './components/Nav/index.ts'
+import navStyles from './components/Nav/Nav.module.css'
 import { Text } from './components/Text/index.ts'
 import type { TextVariant } from './components/Text/index.ts'
 import styles from './App.module.css'
+
+const motionTitle = (
+  <>
+    The <span className={navStyles.titleAccent}>Motion</span> Study
+  </>
+)
 
 const typeRamp = [
   { step: '4xl', name: '--text-4xl', size: '2.986rem' },
@@ -107,6 +115,8 @@ export default function App() {
   const [saved, setSaved] = useState(false)
   const [noted, setNoted] = useState(false)
   const [pinned, setPinned] = useState(false)
+  const [notePinned, setNotePinned] = useState(false)
+  const [libraryOpen, setLibraryOpen] = useState(false)
   const [messages, setMessages] = useState<{ id: number; text: string }[]>([])
 
   return (
@@ -388,6 +398,102 @@ export default function App() {
               </Card>
               <span className={styles.token}>disabled</span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section} id="nav">
+        <h2>Nav</h2>
+        <p className={styles.lede}>
+          A card that opens downward. The header stays, and the rows grow
+          under it.
+        </p>
+
+        <div className={styles.subsection}>
+          <p className={styles.kicker}>Closed</p>
+          <div className={styles.cardItem}>
+            <Nav
+              title={motionTitle}
+              items={[
+                {
+                  label: 'Warm stone',
+                  description: 'The resting surface between projects.',
+                  href: '#nav',
+                },
+                {
+                  label: 'Quiet ink',
+                  description: 'Notes set under a study.',
+                  href: '#nav',
+                },
+                {
+                  label: 'Afternoon study',
+                  href: '#nav',
+                },
+              ]}
+            />
+            <span className={styles.token}>circle · square · triangle</span>
+          </div>
+        </div>
+
+        <div className={styles.subsection}>
+          <p className={styles.kicker}>Open</p>
+          <div className={styles.cardItem}>
+            <Nav
+              title={motionTitle}
+              defaultOpen
+              items={[
+                {
+                  label: notePinned ? 'Pinned to the board' : 'Pin this study',
+                  description: 'A button row. It stays on the page.',
+                  shape: 'circle',
+                  onClick: () => setNotePinned((current) => !current),
+                },
+                {
+                  label: 'Field notes',
+                  description: 'Open the written studies.',
+                  href: '#nav',
+                  shape: 'square',
+                },
+                {
+                  label: 'Quiet ink',
+                  href: '#nav',
+                  shape: 'triangle',
+                },
+                {
+                  label: 'Warm stone',
+                  description: 'The fourth row takes the next shape.',
+                  href: '#nav',
+                },
+              ]}
+            />
+            <span className={styles.token}>shape · --nav-shadow</span>
+          </div>
+        </div>
+
+        <div className={styles.subsection}>
+          <p className={styles.kicker}>Controlled</p>
+          <div className={styles.cardItem}>
+            <Nav
+              title={motionTitle}
+              open={libraryOpen}
+              onOpenChange={setLibraryOpen}
+              items={[
+                {
+                  label: 'Warm stone',
+                  description: 'Surfaces and the shadow border.',
+                  href: '#nav',
+                },
+                {
+                  label: 'Type styles',
+                  description: 'Header, body, and description.',
+                  href: '#nav',
+                  shape: 'diamond',
+                },
+              ]}
+            />
+            <span className={styles.token}>
+              {libraryOpen ? 'open' : 'closed'}
+            </span>
           </div>
         </div>
       </section>
