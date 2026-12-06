@@ -12,10 +12,10 @@
      so the property can transition. Lifts are --shadow-lift,
      --shadow-lift-soft, and --shadow-lift-strong. */
   --shadow-flat: 0 0 0 0 var(--black-a0);
-  --shadow-sm-strong: 0 0 0 0.5px var(--color-border-strong);
-  --shadow-lift-soft: 0 8px 16px -8px var(--black-a12);
-  --shadow-lift: 0 12px 24px -10px var(--black-a16);
-  --shadow-lift-strong: 0 18px 36px -12px var(--black-a16);
+  --shadow-sm-strong: 0 0 0 0.5px var(--black-a12);
+  --shadow-lift-soft: 0 8px 16px -8px var(--black-a6);
+  --shadow-lift: 0 12px 24px -10px var(--black-a8);
+  --shadow-lift-strong: 0 18px 36px -12px var(--black-a8);
   --shadow-card: var(--shadow-border), var(--shadow-flat);
   --shadow-card-hover: var(--shadow-border), var(--shadow-lift-soft);
   --shadow-card-active: var(--shadow-card);

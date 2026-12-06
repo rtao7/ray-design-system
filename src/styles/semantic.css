@@ -55,17 +55,18 @@
      layers of one box-shadow. Lists stay the same length. --shadow-flat
      stands in when a state has no lift, so the property can transition.
      --shadow-sm is 0.5px, follows the radius, and uses translucent
-     --color-border, so it blends on the corner. A theme reassigns these
-     names. --shadow-border composes --shadow-sm, --shadow-md, and
+     --black-a6, so it blends on the corner. --color-border stays
+     darker for dividers. A theme reassigns these names.
+     --shadow-border composes --shadow-sm, --shadow-md, and
      --shadow-lg. Card adds a flat or lift layer in Card.module.css. */
-  /* Hairline outline, 0.5px. */
-  --shadow-sm: 0 0 0 0.5px var(--color-border);
+  /* Hairline outline, 0.5px. Half the ink of --color-border. */
+  --shadow-sm: 0 0 0 0.5px var(--black-a6);
   /* Tight shadow where the card meets the page. A contact shadow is
      that meeting-point shadow. Negative spread tucks it in so it only
      shows on the bottom edge. */
-  --shadow-md: 0 2px 2px -1px var(--black-a12);
+  --shadow-md: 0 2px 2px -1px var(--black-a6);
   /* Softer bottom shadow. Wider blur, still tucked onto the bottom edge. */
-  --shadow-lg: 0 4px 4px -4px var(--black-a12);
+  --shadow-lg: 0 4px 4px -4px var(--black-a4);
   --shadow-border:
     var(--shadow-sm),
     var(--shadow-md),
