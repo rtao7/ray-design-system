@@ -32,8 +32,8 @@ const chapters = [
   },
   {
     kicker: "Nº05",
-    label: "Stagger",
-    description: "offset timing across elements",
+    label: "Lerp",
+    description: "Close a fraction of the gap each frame: the smooth follow behind cursors and scroll.",
   },
 ] as const;
 
