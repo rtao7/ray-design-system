@@ -22,31 +22,16 @@ const chapters = [
   },
   {
     kicker: "Nº03",
-    label: "Ease In-Out",
-    description: "slow at both ends, good for transitions",
-  },
-  {
-    kicker: "Nº04",
     label: "Spring",
     description: "carries velocity, can be interrupted",
   },
   {
+    kicker: "Nº04",
+    label: "Inertia",
+    description: "flick and glide to a stop",
+  },
+  {
     kicker: "Nº05",
-    label: "Bounce",
-    description: "overshoot and personality",
-  },
-  {
-    kicker: "Nº06",
-    label: "Inertia / Decay",
-    description: "flick and glide to a stop (scroll-style)",
-  },
-  {
-    kicker: "Nº07",
-    label: "Follow / Lerp",
-    description: "lagging follow of the cursor",
-  },
-  {
-    kicker: "Nº08",
     label: "Stagger",
     description: "offset timing across elements",
   },
