@@ -1,0 +1,36 @@
+.page {
+  min-height: 100vh;
+  padding: var(--space-6);
+}
+
+.bar {
+  width: min(40rem, 100%);
+  margin-inline: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.logo {
+  width: var(--space-8);
+  height: var(--space-8);
+  flex: none;
+}
+
+.play {
+  font-family: "Shantell Sans", var(--font-sans);
+  font-style: italic;
+  font-weight: var(--weight-semibold);
+  font-size: 0.9em;
+  line-height: 1;
+  font-variation-settings:
+    "BNCE" 70,
+    "INFM" 80,
+    "SPAC" 0;
+}

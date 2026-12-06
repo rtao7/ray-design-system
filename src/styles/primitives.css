@@ -47,7 +47,8 @@
      0.75rem → --text-2xs, 0.875rem → --text-xs, 1rem → --text-sm, 2rem → --text-2xl.
      Weights are the Geist static weights. */
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  /* The catalog loads the italic 400 face. Set font-style: italic to use it. */
+  /* The catalog loads the italic 400 face, with optical size, softness,
+     and wonk. Set font-style: italic to use it. */
   --font-serif: "Fraunces", Georgia, serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 

@@ -17,24 +17,38 @@
   /* Held press. The card shrinks from the top edge. The button
      shrinks on its own, inside that. Release uses the same
      transform transition, so the spring starts with the open. */
-  --nav-press-scale: 0.97;
+  --nav-press-scale: 0.99;
   --nav-button-press-scale: 0.9;
   gap: 0;
+  cursor: pointer;
   transform-origin: center top;
-  transition: transform var(--duration-fast) var(--curve-spring);
+  /* max-content is the closed width. allow-keywords lets it
+     transition to 100% when the card opens. */
+  interpolate-size: allow-keywords;
+  transition:
+    transform var(--duration-fast) var(--curve-spring),
+    width var(--duration-base) var(--curve-decelerate);
 }
 
-.nav:has(.toggle:active),
+.nav:active:not(:has(.item:active)),
 .nav[data-pressed="true"] {
   transform: scale(var(--nav-press-scale));
 }
 
 .nav.nav {
   /* Card's default is 16px block and 12px inline. Nav is 16px
-     on every side. Two classes so this wins over .padMd. */
+     on every side. Two classes so this wins over .padMd.
+     Closed, the card is only as wide as the header. Open, it
+     fills the container. The list must not set that closed width. */
   --card-pad-block: var(--space-4);
   --card-pad-inline: var(--space-4);
   box-shadow: var(--nav-shadow);
+  width: max-content;
+  max-width: 100%;
+}
+
+.nav.nav[data-open="true"] {
+  width: 100%;
 }
 
 .frame {
@@ -51,6 +65,14 @@
   min-width: 0;
 }
 
+.nav .title {
+  /* One face for the whole title, including an accent word.
+     Beats the header text style's line height and weight. */
+  font-family: "Google Sans Flex", var(--font-sans);
+  line-height: 100%;
+  font-weight: var(--weight-regular);
+}
+
 .title {
   min-width: 0;
   overflow-wrap: break-word;
@@ -58,14 +80,13 @@
 
 .titleAccent,
 .title em {
-  /* Fraunces italic reads small beside the sans header, so the word
-     is a little larger, with a line box that does not grow the row. */
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: var(--weight-regular);
-  font-size: 1.1em;
-  line-height: 1;
-  letter-spacing: var(--tracking-normal);
+  font-family: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  font-variation-settings: normal;
 }
 
 .toggle {
@@ -94,7 +115,7 @@
 }
 
 .toggle:active,
-.nav[data-pressed="true"] .toggle {
+.nav[data-button-pressed="true"] .toggle {
   background: var(--color-quiet-active);
   transform: scale(var(--nav-button-press-scale));
 }
@@ -144,6 +165,8 @@
 .panel {
   display: grid;
   grid-template-rows: 0fr;
+  width: 0;
+  min-width: 100%;
   min-height: 0;
   transition: grid-template-rows var(--duration-base) var(--curve-decelerate);
 }
@@ -270,9 +293,13 @@
   overflow-wrap: break-word;
 }
 
+.itemCopy span {
+  font-family: "Google Sans Flex", var(--font-sans);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav,
-  .nav:has(.toggle:active),
+  .nav:active:not(:has(.item:active)),
   .nav[data-pressed="true"] {
     --nav-press-scale: 1;
     --nav-button-press-scale: 1;
@@ -281,7 +308,7 @@
 
   .toggle,
   .toggle:active,
-  .nav[data-pressed="true"] .toggle {
+  .nav[data-button-pressed="true"] .toggle {
     transform: none;
   }
 }

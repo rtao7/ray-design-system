@@ -406,7 +406,7 @@ export default function App() {
         <h2>Nav</h2>
         <p className={styles.lede}>
           A card that opens downward. The header stays, and the rows grow
-          under it.
+          under it. <a href="/nav">Open the nav page</a>
         </p>
 
         <div className={styles.subsection}>

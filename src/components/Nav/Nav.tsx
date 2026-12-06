@@ -103,10 +103,13 @@ export function Nav({
   onOpenChange,
   className,
   onKeyDown,
+  onClick,
+  onPointerDown,
   ...props
 }: NavProps) {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const [pressed, setPressed] = useState(false);
+  const [buttonPressed, setButtonPressed] = useState(false);
   const isOpen = open ?? uncontrolledOpen;
   const baseId = useId();
   const titleId = `${baseId}-title`;
@@ -152,27 +155,61 @@ export function Nav({
     if (target instanceof HTMLElement) focusInPanel.current = target;
   }
 
-  function onToggleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
-    if (event.repeat) return;
-    if (event.key === "Enter" || event.key === " ") setPressed(true);
+  function isItemTarget(target: EventTarget | null) {
+    return (
+      target instanceof Element && target.closest(`.${styles.item}`) != null
+    );
   }
 
-  function onToggleKeyUp(event: KeyboardEvent<HTMLButtonElement>) {
-    if (event.key === "Enter" || event.key === " ") setPressed(false);
+  function isToggleTarget(target: EventTarget | null) {
+    return (
+      target instanceof Element && target.closest(`.${styles.toggle}`) != null
+    );
   }
 
-  function onTogglePointerDown(event: ReactPointerEvent<HTMLButtonElement>) {
-    if (event.button !== 0 || releasePress.current) return;
+  function holdPress(includeButton: boolean) {
+    if (releasePress.current) return;
     setPressed(true);
+    if (includeButton) setButtonPressed(true);
     const release = () => {
       releasePress.current = null;
       setPressed(false);
+      setButtonPressed(false);
       window.removeEventListener("pointerup", release);
       window.removeEventListener("pointercancel", release);
     };
     releasePress.current = release;
     window.addEventListener("pointerup", release);
     window.addEventListener("pointercancel", release);
+  }
+
+  function onCardPointerDown(event: ReactPointerEvent<HTMLElement>) {
+    onPointerDown?.(event);
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (isItemTarget(event.target)) return;
+    holdPress(isToggleTarget(event.target));
+  }
+
+  function onCardClick(event: MouseEvent<HTMLElement>) {
+    onClick?.(event);
+    if (event.defaultPrevented) return;
+    if (isItemTarget(event.target) || isToggleTarget(event.target)) return;
+    setOpen(!isOpen);
+  }
+
+  function onToggleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.repeat) return;
+    if (event.key === "Enter" || event.key === " ") {
+      setPressed(true);
+      setButtonPressed(true);
+    }
+  }
+
+  function onToggleKeyUp(event: KeyboardEvent<HTMLButtonElement>) {
+    if (event.key === "Enter" || event.key === " ") {
+      setPressed(false);
+      setButtonPressed(false);
+    }
   }
 
   return (
@@ -182,8 +219,11 @@ export function Nav({
       className={[styles.nav, className].filter(Boolean).join(" ")}
       data-open={isOpen ? "true" : "false"}
       data-pressed={pressed ? "true" : "false"}
+      data-button-pressed={buttonPressed ? "true" : "false"}
       aria-labelledby={titleId}
       onKeyDown={onNavKeyDown}
+      onPointerDown={onCardPointerDown}
+      onClick={onCardClick}
     >
       <div className={styles.frame}>
         <div className={styles.header}>
@@ -198,10 +238,12 @@ export function Nav({
             aria-controls={panelId}
             aria-label={toggleLabel(title, isOpen)}
             onClick={() => setOpen(!isOpen)}
-            onPointerDown={onTogglePointerDown}
             onKeyDown={onToggleKeyDown}
             onKeyUp={onToggleKeyUp}
-            onBlur={() => setPressed(false)}
+            onBlur={() => {
+              setPressed(false);
+              setButtonPressed(false);
+            }}
           >
             <MenuIcon />
           </button>
