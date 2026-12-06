@@ -1,13 +1,72 @@
 .page {
+  --nav-expand-curve: var(--curve-expo);
+  position: relative;
   min-height: 100vh;
   padding: var(--space-6);
 }
 
+.page[data-curve="decelerate"] {
+  --nav-expand-curve: var(--curve-decelerate);
+}
+
 .bar {
-  width: min(40rem, 100%);
-  margin-inline: auto;
+  position: fixed;
+  top: var(--space-6);
+  left: 50%;
+  z-index: 1;
+  width: min(40rem, calc(100% - var(--space-6) * 2));
   display: flex;
   justify-content: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.bar > * {
+  pointer-events: auto;
+}
+
+.tools {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+}
+
+.tabs {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-control);
+  background: var(--color-quiet-hover);
+}
+
+.tab {
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border: none;
+  border-radius: calc(var(--radius-control) - 2px);
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: "Google Sans Flex", var(--font-sans);
+  font-size: var(--font-size-body);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  cursor: pointer;
+  appearance: none;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--color-bg-raised);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.tab:focus {
+  outline: none;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 .brand {
@@ -29,8 +88,57 @@
   font-weight: var(--weight-semibold);
   font-size: 0.9em;
   line-height: 1;
+  /* The heading line box holds the words high of the icon. */
+  transform: translateY(2px);
   font-variation-settings:
     "BNCE" 70,
     "INFM" 80,
     "SPAC" 0;
+}
+
+.content {
+  width: min(40rem, 100%);
+  /* The fixed nav is about one logo row plus its padding, then the
+     same gap the column used when the nav was in the flow. */
+  margin: calc(4rem + var(--space-10)) auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  scroll-margin-top: calc(var(--space-6) + 4rem + var(--space-4));
+}
+
+.wire {
+  border-radius: var(--radius-full);
+  background: var(--color-quiet-active);
+}
+
+.wire[data-wire="title"] {
+  width: 46%;
+  height: var(--space-4);
+}
+
+.wire[data-wire="media"] {
+  width: 100%;
+  height: 10rem;
+  border-radius: var(--radius-surface);
+  background: var(--color-quiet-hover);
+}
+
+.wire[data-wire="line"] {
+  width: 100%;
+  height: var(--space-2);
+}
+
+.wire[data-width="long"] {
+  width: 84%;
+}
+
+.wire[data-width="short"] {
+  width: 58%;
 }

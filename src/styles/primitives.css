@@ -108,6 +108,8 @@
   --curve-out: cubic-bezier(0, 0, 0.58, 1);
   --curve-in-out: cubic-bezier(0.42, 0, 0.58, 1);
   --curve-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  /* Ease-out expo. Most of the move happens up front, then it settles. */
+  --curve-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --curve-spring: linear(
     0,
     0.006,

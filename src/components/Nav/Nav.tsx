@@ -8,7 +8,7 @@
   Open, the row is 1fr, the height of the list, and the card grows
   below the header. The header is its own row, so it stays put.
   grid-template-rows transitions with --duration-base and
-  --curve-decelerate. prefers-reduced-motion sets that duration to
+  --curve-expo. prefers-reduced-motion sets that duration to
   0ms, so the card opens and closes in one step.
 */
 import {

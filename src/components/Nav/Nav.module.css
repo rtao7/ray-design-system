@@ -27,7 +27,7 @@
   interpolate-size: allow-keywords;
   transition:
     transform var(--duration-fast) var(--curve-spring),
-    width var(--duration-base) var(--curve-decelerate);
+    width var(--duration-base) var(--nav-expand-curve, var(--curve-expo));
 }
 
 .nav:active:not(:has(.item:active)),
@@ -66,8 +66,11 @@
 }
 
 .nav .title {
-  /* One face for the whole title, including an accent word.
-     Beats the header text style's line height and weight. */
+  /* Flex, so the heading hugs the logo row. A text line box
+     was leaving about 4px under the row, which read as extra
+     bottom padding when the card is closed. */
+  display: flex;
+  align-items: center;
   font-family: "Google Sans Flex", var(--font-sans);
   line-height: 100%;
   font-weight: var(--weight-regular);
@@ -145,8 +148,8 @@
   transform-box: fill-box;
   transform-origin: center;
   transition:
-    transform var(--duration-base) var(--curve-decelerate),
-    opacity var(--duration-base) var(--curve-decelerate);
+    transform var(--duration-base) var(--nav-expand-curve, var(--curve-expo)),
+    opacity var(--duration-base) var(--nav-expand-curve, var(--curve-expo));
 }
 
 .nav[data-open="true"] .barTop {
@@ -168,7 +171,8 @@
   width: 0;
   min-width: 100%;
   min-height: 0;
-  transition: grid-template-rows var(--duration-base) var(--curve-decelerate);
+  transition: grid-template-rows var(--duration-base)
+    var(--nav-expand-curve, var(--curve-expo));
 }
 
 .nav[data-open="true"] .panel {
